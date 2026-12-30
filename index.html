@@ -10,13 +10,64 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/gp-seal.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://unpkg.com">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preload" as="image" href="assets/images/gp-seal.svg">
+  <link rel="preload" as="image" href="assets/images/hero-village.jpg" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <script>
+    try {
+      if (sessionStorage.getItem("gp_ts_welcome_seen") === "1" || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        document.documentElement.classList.add("skip-welcome");
+      } else {
+        document.documentElement.classList.add("show-welcome");
+      }
+    } catch (e) {
+      document.documentElement.classList.add("skip-welcome");
+    }
+  </script>
+  <noscript><style>#gp-page-loader,#gp-welcome-splash{display:none!important}</style></noscript>
 </head>
 <body data-page="home">
+  <div id="gp-welcome-splash" class="welcome-splash no-print" role="dialog" aria-modal="true" aria-label="Welcome to Gram Panchayat Takali Sagaj">
+    <div class="welcome-bg-photo" aria-hidden="true"></div>
+    <div class="welcome-particles" aria-hidden="true"></div>
+    <div class="welcome-ribbon welcome-ribbon-top" aria-hidden="true"></div>
+    <div class="welcome-ribbon welcome-ribbon-bottom" aria-hidden="true"></div>
+    <div class="welcome-stage">
+      <div class="welcome-emblem-wrap">
+        <span class="welcome-halo" aria-hidden="true"></span>
+        <span class="welcome-ring welcome-ring-outer" aria-hidden="true"></span>
+        <span class="welcome-ring welcome-ring-inner" aria-hidden="true"></span>
+        <img src="assets/images/gp-seal.svg" alt="" class="welcome-seal" width="96" height="96" decoding="sync" fetchpriority="high">
+      </div>
+      <div class="welcome-eyebrow" id="welcome-eyebrow">महाराष्ट्र शासन • ता. वैजापूर • जि. छत्रपती संभाजीनगर</div>
+      <div class="welcome-title">
+        <span class="welcome-line welcome-line-1" id="welcome-line-1">ग्रामपंचायत टाकळी सागज</span>
+        <span class="welcome-line welcome-line-2" id="welcome-line-2">मध्ये आपले मनःपूर्वक स्वागत आहे!</span>
+      </div>
+      <div class="welcome-divider" aria-hidden="true"><span></span></div>
+      <div class="welcome-tagline" id="welcome-tagline">पारदर्शक प्रशासन • डिजिटल ग्रामपंचायत • लोकसहभाग</div>
+      <div class="welcome-meta-pill">LGD: 171063 • ग्रामपंचायत अधिकृत माहिती पोर्टल</div>
+    </div>
+    <button type="button" class="welcome-skip-btn" id="btn-welcome-skip">पुढे जा →</button>
+    <div class="welcome-timer" aria-hidden="true"><span id="welcome-timer-fill"></span></div>
+  </div>
+  <div id="gp-page-loader" class="gp-loader no-print" role="status" aria-live="polite" aria-label="Loading portal">
+    <div class="gp-loader-card">
+      <div class="gp-loader-orbit">
+        <span class="gp-loader-ring" aria-hidden="true"></span>
+        <img src="assets/images/gp-seal.svg" alt="" class="gp-loader-seal" width="60" height="60" decoding="sync" fetchpriority="high">
+      </div>
+      <div class="gp-loader-title">ग्रामपंचायत टाकळी सागज</div>
+      <div class="gp-loader-sub">ता. वैजापूर • जि. छत्रपती संभाजीनगर</div>
+      <div class="gp-loader-bar" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
   <div id="gp-header-mount"></div>
   <div id="gp-breadcrumb-mount"></div>
   <main id="main-content" tabindex="-1">
@@ -32,10 +83,10 @@
     </noscript>
   </main>
   <div id="gp-footer-mount"></div>
-  <script src="js/village-data.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/layout.js"></script>
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/village-data.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

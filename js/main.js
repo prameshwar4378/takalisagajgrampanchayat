@@ -72,7 +72,8 @@
     file: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/></svg>',
     phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.09 5.18 2 2 0 0 1 5.07 3h3a2 2 0 0 1 2 1.72c.12.88.35 1.74.68 2.55a2 2 0 0 1-.45 2.11L9 10.6a16 16 0 0 0 4.4 4.4l1.22-1.22a2 2 0 0 1 2.11-.45c.81.33 1.67.56 2.55.68a2 2 0 0 1 1.72 2Z"/></svg>',
     chart: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg>',
-    sprout: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12"/><path d="M12 12C12 7 16 3 21 3c0 5-4 9-9 9Z"/><path d="M12 14C12 9 8 5 3 5c0 5 4 9 9 9Z"/></svg>'
+    sprout: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12"/><path d="M12 12C12 7 16 3 21 3c0 5-4 9-9 9Z"/><path d="M12 14C12 9 8 5 3 5c0 5 4 9 9 9Z"/></svg>',
+    shield: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>'
   };
 
   function sectionHeading(idAttr, iconSvg, text) {
@@ -127,7 +128,7 @@
     target.innerHTML = D.gallery.map(function (g, idx) {
       return (
         '<button type="button" class="gallery-item" data-gallery-idx="' + idx + '" aria-label="' + esc(t(g.caption)) + '">' +
-          '<img src="' + esc(g.src) + '" alt="' + esc(t(g.alt)) + '" loading="lazy">' +
+          '<img src="' + esc(g.src) + '" alt="' + esc(t(g.alt)) + '" loading="lazy" decoding="async" width="640" height="420">' +
           '<div class="gallery-caption">' + esc(t(g.caption)) + '</div>' +
         '</button>'
       );
@@ -173,7 +174,7 @@
     var slides = (D.home.slides && D.home.slides.length) ? D.home.slides : [{ src: D.gallery[0].src, pos: "center 54%", alt: D.gallery[0].alt, tag: D.home.eyebrow }];
     var slidesHtml = slides.map(function (sl, i) {
       return '<div class="hero-slide' + (i === (heroIndex % slides.length) ? ' is-active' : '') + '" data-slide-idx="' + i + '">' +
-        '<img src="' + esc(sl.src) + '" alt="' + esc(t(sl.alt)) + '" class="hero-bg" style="object-position:' + esc(sl.pos || "center center") + ';"' + (i === 0 ? '' : ' loading="eager"') + '>' +
+        '<img src="' + esc(sl.src) + '" alt="' + esc(t(sl.alt)) + '" class="hero-bg" style="object-position:' + esc(sl.pos || "center center") + ';" decoding="async"' + (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + '>' +
       '</div>';
     }).join("");
     var dotsHtml = slides.map(function (sl, i) {
@@ -211,7 +212,7 @@
               '<span class="hero-hub-badge">' + (mr ? "RTS 2015" : "RTS 2015") + '</span>' +
             '</div>' +
             '<div class="hero-hub-grid">' +
-              '<a href="services.html#checklist" class="hub-tile"><span class="hub-tile-icon">' + getServiceIcon("cert") + '</span><span>' + (mr ? "जन्म / मृत्यू दाखले" : "Certificates") + '</span></a>' +
+              '<a href="services.html#rts-table" class="hub-tile"><span class="hub-tile-icon">' + getServiceIcon("cert") + '</span><span>' + (mr ? "जन्म / मृत्यू दाखले" : "Certificates") + '</span></a>' +
               '<a href="services.html#rts-table" class="hub-tile"><span class="hub-tile-icon">' + getServiceIcon("home") + '</span><span>' + (mr ? "नमुना ८ व कर" : "Namuna 8 & Tax") + '</span></a>' +
               '<a href="contact.html" class="hub-tile"><span class="hub-tile-icon">' + getServiceIcon("charter") + '</span><span>' + (mr ? "तक्रार / सूचना मसुदा" : "Grievance Draft") + '</span></a>' +
               '<a href="rti.html#rti-form" class="hub-tile"><span class="hub-tile-icon">' + getServiceIcon("rti") + '</span><span>' + (mr ? "RTI अर्ज मसुदा" : "RTI Form A Draft") + '</span></a>' +
@@ -304,31 +305,100 @@
             '<a href="notices.html#gallery" class="btn btn-outline btn-sm" style="border-radius:999px;">' + (mr ? "छायाचित्र संग्रह →" : "Photo Gallery →") + '</a>' +
           '</div>' +
           '<div class="grid grid-3">' +
-            '<a href="governance.html" class="story-card"><img src="assets/images/gp-office.jpg" alt="' + esc(t(D.gallery[1].alt)) + '" loading="lazy"><div class="story-card-scrim" aria-hidden="true"></div><div class="story-card-body"><span class="story-pill">' + (mr ? "प्रशासन" : "Administration") + '</span><h3>' + (mr ? "पारदर्शक ग्राम सचिवालय" : "Transparent Sachivalaya") + '</h3><p>' + (mr ? "eGramSwaraj, PFMS आणि वेळेत नागरिक सेवा." : "Accountable governance aligned with eGramSwaraj & Citizen Charter.") + '</p><span class="story-link">' + (mr ? "प्रशासन व समित्या पहा →" : "Explore Governance →") + '</span></div></a>' +
-            '<a href="rti.html" class="story-card"><img src="assets/images/gram-sabha.jpg" alt="' + esc(t(D.gallery[2].alt)) + '" loading="lazy"><div class="story-card-scrim" aria-hidden="true"></div><div class="story-card-body"><span class="story-pill">' + (mr ? "लोकसहभाग" : "Gram Sabha") + '</span><h3>' + (mr ? "सक्रिय ग्रामसभा निर्णय" : "Participatory Gram Sabha") + '</h3><p>' + (mr ? "विकास आराखडा (GPDP) आणि सामाजिक लेखापरीक्षण." : "Village priorities and social audits shaped by every resident.") + '</p><span class="story-link">' + (mr ? "RTI १७ मॅन्युअल पहा →" : "View RTI 17 Manuals →") + '</span></div></a>' +
-            '<a href="finance.html" class="story-card"><img src="assets/images/rural-development.jpg" alt="' + esc(t(D.gallery[3].alt)) + '" loading="lazy"><div class="story-card-scrim" aria-hidden="true"></div><div class="story-card-body"><span class="story-pill">' + (mr ? "विकासकामे" : "Infrastructure") + '</span><h3>' + (mr ? "स्वच्छ व शाश्वत गाव" : "Clean & Sustainable Village") + '</h3><p>' + (mr ? "रस्ते, सौर पथदिवे, गटारे व शुद्ध पाणीपुरवठा." : "Concrete lanes, solar lighting, drains & safe drinking water.") + '</p><span class="story-link">' + (mr ? "अर्थसंकल्प व कामे पहा →" : "View Budget & Works →") + '</span></div></a>' +
+            '<a href="governance.html" class="story-card"><img src="assets/images/gp-office.jpg" alt="' + esc(t(D.gallery[1].alt)) + '" loading="lazy" decoding="async" width="600" height="400"><div class="story-card-scrim" aria-hidden="true"></div><div class="story-card-body"><span class="story-pill">' + (mr ? "प्रशासन" : "Administration") + '</span><h3>' + (mr ? "पारदर्शक ग्राम सचिवालय" : "Transparent Sachivalaya") + '</h3><p>' + (mr ? "eGramSwaraj, PFMS आणि वेळेत नागरिक सेवा." : "Accountable governance aligned with eGramSwaraj & Citizen Charter.") + '</p><span class="story-link">' + (mr ? "प्रशासन व समित्या पहा →" : "Explore Governance →") + '</span></div></a>' +
+            '<a href="rti.html" class="story-card"><img src="assets/images/gram-sabha.jpg" alt="' + esc(t(D.gallery[2].alt)) + '" loading="lazy" decoding="async" width="600" height="400"><div class="story-card-scrim" aria-hidden="true"></div><div class="story-card-body"><span class="story-pill">' + (mr ? "लोकसहभाग" : "Gram Sabha") + '</span><h3>' + (mr ? "सक्रिय ग्रामसभा निर्णय" : "Participatory Gram Sabha") + '</h3><p>' + (mr ? "विकास आराखडा (GPDP) आणि सामाजिक लेखापरीक्षण." : "Village priorities and social audits shaped by every resident.") + '</p><span class="story-link">' + (mr ? "RTI १७ मॅन्युअल पहा →" : "View RTI 17 Manuals →") + '</span></div></a>' +
+            '<a href="finance.html" class="story-card"><img src="assets/images/rural-development.jpg" alt="' + esc(t(D.gallery[3].alt)) + '" loading="lazy" decoding="async" width="600" height="400"><div class="story-card-scrim" aria-hidden="true"></div><div class="story-card-body"><span class="story-pill">' + (mr ? "विकासकामे" : "Infrastructure") + '</span><h3>' + (mr ? "स्वच्छ व शाश्वत गाव" : "Clean & Sustainable Village") + '</h3><p>' + (mr ? "रस्ते, सौर पथदिवे, गटारे व शुद्ध पाणीपुरवठा." : "Concrete lanes, solar lighting, drains & safe drinking water.") + '</p><span class="story-link">' + (mr ? "अर्थसंकल्प व कामे पहा →" : "View Budget & Works →") + '</span></div></a>' +
           '</div>' +
         '</div>' +
       '</section>' +
 
-      '<section class="section" style="padding-top:0;" aria-labelledby="trust-heading">' +
+      '<section class="ambient-section" aria-labelledby="steps-heading">' +
         '<div class="container">' +
-          '<div class="trust-banner">' +
-            '<div>' +
-              '<span class="story-pill">' + (mr ? "शासन मानके व पारदर्शकता" : "Governance & Standards") + '</span>' +
-              '<h2 id="trust-heading">' + (mr ? "खुला, सुलभ आणि जबाबदार डिजिटल ग्राम कारभार" : "Open, Accessible & Citizen-First Digital Governance") + '</h2>' +
-              '<p>' + (mr ? "महाराष्ट्र शासन नियम, माहितीचा अधिकार (RTI कलम ४) आणि लोकसेवा हक्क कायदा (RTS 2015) एकाच सोप्या स्वरूपात." : "Built around Indian government web rules, proactive RTI disclosure, and Maharashtra Right to Public Services standards.") + '</p>' +
-              '<div style="display:flex;gap:0.7rem;flex-wrap:wrap;">' +
-                '<a href="rti.html" class="btn btn-accent btn-sm" style="border-radius:999px;">' + (mr ? "RTI माहिती पहा →" : "Explore RTI Manuals →") + '</a>' +
-                '<a href="about.html" class="btn btn-outline btn-sm" style="border-radius:999px;background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.5);">' + (mr ? "गावाची संपूर्ण माहिती" : "Full Village Profile") + '</a>' +
+          '<div class="ambient-head" data-aos="fade-up">' +
+            '<span class="ambient-eyebrow">' +
+              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' +
+              '<span>' + (mr ? "सोपी प्रक्रिया" : "How It Works") + '</span>' +
+            '</span>' +
+            '<h2 class="ambient-title" id="steps-heading">' +
+              (mr ? 'ग्रामपंचायत नागरिक सेवा' : 'Get Citizen Services') +
+              '<span class="ambient-title-accent">' + (mr ? 'केवळ ४ सोप्या टप्प्यांत' : 'In 4 Simple Steps') + '</span>' +
+            '</h2>' +
+            '<p class="ambient-sub">' + (mr ? "दाखले, नमुना ८, कर माहिती आणि RTI सेवांसाठी सुटसुटीत, पारदर्शक आणि वेळबद्ध प्रक्रिया." : "Clean, transparent, and time-bound workflow for certificates, Namuna 8, schemes, and RTI requests.") + '</p>' +
+          '</div>' +
+          '<div class="steps-tray" data-aos="zoom-in-up">' +
+            '<div class="steps-grid">' +
+              '<article class="step-card step-orange" data-aos="fade-up" data-aos-delay="40">' +
+                '<span class="step-orb" aria-hidden="true"></span><span class="step-num" aria-hidden="true">01</span>' +
+                '<span class="step-badge" aria-hidden="true">' + getServiceIcon("charter") + '</span>' +
+                '<h3>' + (mr ? "सेवा निवडा" : "Choose Service") + '</h3>' +
+                '<p>' + (mr ? "दाखले, नमुना ८, योजना किंवा RTI सेवा पोर्टलवरून निवडा." : "Select certificates, Namuna 8, schemes, or RTI Form A.") + '</p>' +
+              '</article>' +
+              '<article class="step-card step-blue" data-aos="fade-up" data-aos-delay="120">' +
+                '<span class="step-orb" aria-hidden="true"></span><span class="step-num" aria-hidden="true">02</span>' +
+                '<span class="step-badge" aria-hidden="true">' + getServiceIcon("cert") + '</span>' +
+                '<h3>' + (mr ? "कागदपत्रे तयार ठेवा" : "Ready Documents") + '</h3>' +
+                '<p>' + (mr ? "ओळखपत्र, पत्ता व आवश्यक नोंदी तपासून सोबत घ्या." : "Keep ID proof and supporting records ready for submission.") + '</p>' +
+              '</article>' +
+              '<article class="step-card step-blue" data-aos="fade-up" data-aos-delay="200">' +
+                '<span class="step-orb" aria-hidden="true"></span><span class="step-num" aria-hidden="true">03</span>' +
+                '<span class="step-badge" aria-hidden="true">' + getServiceIcon("home") + '</span>' +
+                '<h3>' + (mr ? "अर्ज दाखल करा" : "Submit Request") + '</h3>' +
+                '<p>' + (mr ? "ग्रामपंचायत कार्यालय किंवा अधिकृत आपले सरकार पोर्टलवर अर्ज करा." : "Submit at the GP office or online via Aaple Sarkar.") + '</p>' +
+              '</article>' +
+              '<article class="step-card step-green" data-aos="fade-up" data-aos-delay="280">' +
+                '<span class="step-orb" aria-hidden="true"></span><span class="step-num" aria-hidden="true">04</span>' +
+                '<span class="step-badge" aria-hidden="true">' + UI_SVG.shield + '</span>' +
+                '<h3>' + (mr ? "वेळेवर दाखला घ्या" : "Receive On Time") + '</h3>' +
+                '<p>' + (mr ? "महाराष्ट्र RTS 2015 मुदतीत अधिकृत प्रत प्राप्त करा." : "Get your verified copy within Maharashtra RTS 2015 timelines.") + '</p>' +
+              '</article>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="ambient-section" style="padding-top:1.5rem;" aria-labelledby="compare-heading">' +
+        '<div class="container">' +
+          '<div class="ambient-head" data-aos="fade-up">' +
+            '<span class="ambient-eyebrow">' +
+              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>' +
+              '<span>' + (mr ? "नागरिक मार्गदर्शन" : "Citizen Guide") + '</span>' +
+            '</span>' +
+            '<h2 class="ambient-title" id="compare-heading">' +
+              (mr ? 'ग्रामपंचायतीची संपूर्ण माहिती' : 'Essential Village Information') +
+              '<span class="ambient-title-accent">' + (mr ? 'आता एकाच स्वच्छ ठिकाणी' : 'Organized In One Clear Place') + '</span>' +
+            '</h2>' +
+            '<p class="ambient-sub">' + (mr ? "कार्यालयीन भेट देण्यापूर्वी गावाची माहिती, योजना, वेळापत्रक व महत्त्वाचे शासकीय दुवे सहज जाणून घ्या." : "Review village profile, service timelines, schemes, and statutory disclosures before your office visit.") + '</p>' +
+          '</div>' +
+          '<div class="compare-stage">' +
+            '<article class="compare-card compare-card-before" data-aos="fade-right">' +
+              '<div class="compare-head">' +
+                '<span class="compare-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>' +
+                '<div><span class="compare-kicker">' + (mr ? "जाणून घ्या" : "Village Reference") + '</span><h3>' + (mr ? "कार्यालयात येण्यापूर्वी माहिती" : "Key Info Before You Visit") + '</h3></div>' +
               '</div>' +
+              '<ul class="compare-list">' +
+                '<li class="compare-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>' + (mr ? "गावाचा परिचय, जनगणना व प्रभाग माहिती" : "Village profile, Census 2011 & wards") + '</span></li>' +
+                '<li class="compare-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>' + (mr ? "पदाधिकारी, कर्मचारी व कार्यालयीन वेळ" : "Office bearers, staff & working hours") + '</span></li>' +
+                '<li class="compare-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>' + (mr ? "दाखल्यांची मुदत, शुल्क व अपील माहिती" : "Service timelines, fees & appeals") + '</span></li>' +
+                '<li class="compare-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>' + (mr ? "योजनांची पात्रता व आवश्यक कागदपत्रे" : "Scheme eligibility & required records") + '</span></li>' +
+              '</ul>' +
+            '</article>' +
+            '<div class="compare-arrow-col" data-aos="zoom-in" data-aos-delay="120">' +
+              '<span class="compare-arrow-orb" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>' +
+              '<span class="compare-arrow-label">' + (mr ? "सोपी<br>सुविधा" : "Quick<br>Access") + '</span>' +
             '</div>' +
-            '<div class="trust-grid">' +
-              '<div class="trust-tile"><strong>GIGW 3.0</strong><span>' + (mr ? "WCAG 2.1 AA सुलभता तत्त्वे" : "WCAG 2.1 AA accessibility design") + '</span></div>' +
-              '<div class="trust-tile"><strong>17 Manuals</strong><span>' + (mr ? "RTI कलम ४(१)(ब) प्रकटीकरण" : "Complete RTI Sec 4(1)(b)") + '</span></div>' +
-              '<div class="trust-tile"><strong>RTS 2015</strong><span>' + (mr ? "वेळबद्ध नागरिक सेवा व अपील" : "Time-bound Charter & appeals") + '</span></div>' +
-              '<div class="trust-tile"><strong>2 Languages</strong><span>' + (mr ? "मराठी व इंग्रजी पूर्ण समर्थन" : "Full Marathi & English parity") + '</span></div>' +
-            '</div>' +
+            '<article class="compare-card compare-card-after" data-aos="fade-left">' +
+              '<div class="compare-head">' +
+                '<span class="compare-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>' +
+                '<div><span class="compare-kicker">' + (mr ? "माहिती व पारदर्शकता" : "Public Disclosure") + '</span><h3>' + (mr ? "ग्रामपंचायत माहिती केंद्र" : "At Your Fingertips") + '</h3></div>' +
+              '</div>' +
+              '<ul class="compare-list">' +
+                '<li class="compare-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>' + (mr ? "अधिकृत शासकीय पोर्टलचे थेट दुवे" : "Direct links to verified govt. portals") + '</span></li>' +
+                '<li class="compare-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>' + (mr ? "१७ RTI मॅन्युअल्स व छापण्यायोग्य फॉर्म" : "17 RTI manuals & printable Form A") + '</span></li>' +
+                '<li class="compare-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>' + (mr ? "विकासकामे व १५ वा वित्त आयोग सारांश" : "Budget summary & works register") + '</span></li>' +
+                '<li class="compare-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>' + (mr ? "स्थान नकाशा व आपत्कालीन हेल्पलाईन" : "Office map & emergency helplines") + '</span></li>' +
+                '<li class="compare-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>' + (mr ? "मराठी व इंग्रजी भाषेत सोपी उपलब्धता" : "Clear Marathi & English access") + '</span></li>' +
+              '</ul>' +
+            '</article>' +
           '</div>' +
         '</div>' +
       '</section>' +
@@ -406,8 +476,22 @@
       fill.style.animation = "";
     }
 
+    function prefetchSlide(idx) {
+      var target = slides[(idx + slides.length) % slides.length];
+      if (!target || !target.src) return;
+      var imgEl = slideEls[(idx + slides.length) % slides.length];
+      var bg = imgEl ? imgEl.querySelector(".hero-bg") : null;
+      if (bg && bg.getAttribute("loading") === "lazy") {
+        bg.setAttribute("loading", "eager");
+      }
+      var pre = new Image();
+      pre.decoding = "async";
+      pre.src = target.src;
+    }
+
     function goTo(idx) {
       heroIndex = (idx + slides.length) % slides.length;
+      prefetchSlide(heroIndex + 1);
       slideEls.forEach(function (el, i) {
         var active = i === heroIndex;
         el.classList.toggle("is-active", active);
@@ -467,6 +551,9 @@
         syncPausedState();
       });
     }
+
+    /* Warm-preload the next hero slide after first paint for smooth crossfade */
+    window.setTimeout(function () { prefetchSlide(1); }, 900);
 
     /* Pause gently while hovering hero controls or reading closely */
     var ctrlBar = heroEl.querySelector(".hero-slider-controls");
@@ -579,7 +666,7 @@
               }).join("") +
             '</ol>' +
           '</div>' +
-          '<div class="card"><img src="assets/images/gp-office.jpg" alt="' + esc(t(D.gallery[1].alt)) + '" style="border-radius:6px;margin-bottom:0.6rem;"><p class="muted text-small mb-0">' + esc(t(D.gallery[1].caption)) + '</p></div>' +
+          '<div class="card"><img src="assets/images/gp-office.jpg" alt="' + esc(t(D.gallery[1].alt)) + '" loading="lazy" decoding="async" width="640" height="420" style="border-radius:6px;margin-bottom:0.6rem;width:100%;height:auto;"><p class="muted text-small mb-0">' + esc(t(D.gallery[1].caption)) + '</p></div>' +
         '</div>' +
       '</div></section>' +
 
@@ -685,7 +772,7 @@
                     '<path d="M0 0 C34 48 40 132 6 220" fill="none" stroke="var(--id-gold)" stroke-width="5.5"/>' +
                   '</svg>' +
                   '<div class="official-photo-frame">' +
-                    '<img src="' + esc(photoSrc) + '" alt="' + esc(t(o.role)) + ' — ' + esc(t(o.name)) + '" class="official-photo-img" width="102" height="132" loading="lazy">' +
+                    '<img src="' + esc(photoSrc) + '" alt="' + esc(t(o.role)) + ' — ' + esc(t(o.name)) + '" class="official-photo-img" width="102" height="132" loading="lazy" decoding="async">' +
                     '<span class="official-seal-badge" aria-hidden="true">' + esc(o.initials) + '</span>' +
                   '</div>' +
                 '</div>' +
@@ -747,7 +834,7 @@
     root.innerHTML =
       '<div class="page-banner"><div class="container">' +
         '<h1>' + (mr ? "नागरिक सेवा व नागरिकांची सनद (RTS अधिनियम २०१५)" : "Citizen Services & Charter (Maharashtra RTS Act 2015)") + '</h1>' +
-        '<p>' + (mr ? "अधिसूचित सेवा, विहित कालमर्यादा, नामनिर्देशित अधिकारी, अपील प्राधिकारी आणि छापण्यायोग्य कागदपत्र यादी." : "Notified Gram Panchayat services, statutory timeframes, appellate authorities, and printable document checklists.") + '</p>' +
+        '<p>' + (mr ? "अधिसूचित सेवा, विहित कालमर्यादा, नामनिर्देशित अधिकारी आणि अपील प्राधिकारी यांचे वेळापत्रक." : "Notified Gram Panchayat services, statutory timeframes, designated officers, and appellate authorities.") + '</p>' +
       '</div></div>' +
 
       '<section class="section" id="rts-table"><div class="container">' +
@@ -774,52 +861,7 @@
             '</tr>';
           }).join("") + '</tbody>' +
         '</table></div>' +
-      '</div></section>' +
-
-      '<section class="section section-alt" id="checklist"><div class="container split-layout">' +
-        '<div class="card card-accent-top">' +
-          '<h2>' + (mr ? "छापण्यायोग्य कागदपत्र तपासणी यादी (Checklist)" : "Interactive Printable Document Checklist") + '</h2>' +
-          '<p class="muted text-small">' + (mr ? "हवी असलेली सेवा निवडा, आपल्याकडे असलेली कागदपत्रे खूण (tick) करा आणि प्रिंट घ्या." : "Select a service, tick the documents you have ready, and print a handy office-visit checklist.") + '</p>' +
-          '<div class="field mb-1">' +
-            '<label for="service-select">' + (mr ? "सेवा निवडा" : "Select Service") + '</label>' +
-            '<select id="service-select">' + D.rtsServices.map(function (s) {
-              return '<option value="' + esc(s.id) + '">' + esc(t(s.service)) + '</option>';
-            }).join("") + '</select>' +
-          '</div>' +
-          '<div id="checklist-output" class="mt-1"></div>' +
-          '<button type="button" class="btn btn-primary btn-sm no-print" id="btn-print-checklist">' + esc(t(D.ui.print)) + '</button>' +
-        '</div>' +
-        '<div class="card card-green-top">' +
-          '<h2>' + (mr ? "घरपट्टी, पाणीपट्टी व डिजिटल सेवा" : "Property Tax, Water Charges & Online Portals") + '</h2>' +
-          '<ul>' +
-            '<li>' + (mr ? "ग्रामपंचायत कार्यालयात मालमत्ता कर (घरपट्टी) व पाणीपट्टी भरताना नेहमी संगणकीकृत किंवा छापील अधिकृत पावती घ्यावी." : "Always collect an official printed receipt when paying property or water taxes at the GP office.") + '</li>' +
-            '<li>' + (mr ? "ना-देय (No Dues) प्रमाणपत्र व बांधकाम परवान्यासाठी कर थकबाकी निरंक असणे आवश्यक आहे." : "Zero pending tax dues are required for No-Dues certificates and building NOCs.") + '</li>' +
-            '<li>' + (mr ? "जमिनीचा ७/१२ व ८-अ उतारा महाभूलेख पोर्टलवर ऑनलाइन पाहता येतो." : "7/12 and 8-A land extracts are available online via Mahabhulekh.") + '</li>' +
-          '</ul>' +
-          '<div style="display:flex;flex-wrap:wrap;gap:0.6rem;">' +
-            '<a class="btn btn-secondary btn-sm" href="https://aaplesarkar.mahaonline.gov.in" target="_blank" rel="noopener noreferrer" data-external="true">Aaple Sarkar ↗</a>' +
-            '<a class="btn btn-outline btn-sm" href="https://bhulekh.mahabhumi.gov.in" target="_blank" rel="noopener noreferrer" data-external="true">Mahabhulekh ↗</a>' +
-            '<a class="btn btn-outline btn-sm" href="https://digitalsatbara.mahabhumi.gov.in" target="_blank" rel="noopener noreferrer" data-external="true">Digital Satbara ↗</a>' +
-          '</div>' +
-        '</div>' +
       '</div></section>';
-
-    var select = document.getElementById("service-select");
-    var output = document.getElementById("checklist-output");
-    function updateChecklist() {
-      var svc = D.rtsServices.find(function (s) { return s.id === select.value; }) || D.rtsServices[0];
-      output.innerHTML =
-        '<div class="print-only" style="margin-bottom:0.5rem;"><strong>' + esc(t(D.meta.gpName)) + ' — ' + esc(t(svc.service)) + '</strong></div>' +
-        '<p class="mb-0"><strong>' + (mr ? "विहित मुदत:" : "Statutory Timeline:") + '</strong> ' + esc(t(svc.timeline)) + '</p>' +
-        '<p class="text-small muted"><strong>' + (mr ? "शुल्क:" : "Fee:") + '</strong> ' + esc(t(svc.fee)) + '</p>' +
-        '<ul class="checklist-items">' + svc.docs.map(function (doc, i) {
-          var id = "chk-" + svc.id + "-" + i;
-          return '<li><input type="checkbox" id="' + id + '"><label for="' + id + '">' + esc(t(doc)) + '</label></li>';
-        }).join("") + '</ul>';
-    }
-    select.addEventListener("change", updateChecklist);
-    document.getElementById("btn-print-checklist").addEventListener("click", function () { window.print(); });
-    updateChecklist();
   }
 
   /* ============================ PAGE: SCHEMES ============================ */
@@ -893,8 +935,18 @@
           '</article>'
         );
       }).join("") : '<div class="card"><p class="mb-0">' + (mr ? "जुळणारी योजना आढळली नाही." : "No matching schemes found.") + '</p></div>';
+      if (isInitialSchemeRender) {
+        isInitialSchemeRender = false;
+      } else {
+        grid.querySelectorAll(":scope > *").forEach(function (el) {
+          el.style.opacity = "1";
+          el.style.transform = "none";
+          el.classList.add("aos-animate");
+        });
+      }
     }
 
+    var isInitialSchemeRender = true;
     document.getElementById("scheme-chips").querySelectorAll(".chip-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         activeCat = btn.getAttribute("data-cat");
@@ -1050,8 +1102,18 @@
         return true;
       });
       renderNoticeList(mount, list);
+      if (isInitialNoticeRender) {
+        isInitialNoticeRender = false;
+      } else {
+        mount.querySelectorAll(".notice-row").forEach(function (el) {
+          el.style.opacity = "1";
+          el.style.transform = "none";
+          el.classList.add("aos-animate");
+        });
+      }
     }
 
+    var isInitialNoticeRender = true;
     document.getElementById("notice-chips").querySelectorAll(".chip-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         activeCat = btn.getAttribute("data-ncat");
@@ -1111,25 +1173,36 @@
         '</div>' +
       '</div></section>' +
 
-      '<section class="section section-alt" id="rti-form"><div class="container split-equal">' +
-        '<div class="card card-accent-top no-print">' +
+      '<section class="section section-alt" id="rti-form"><div class="container split-equal rti-builder-grid">' +
+        '<div class="card card-accent-top no-print" id="rti-draft-card">' +
           '<h2>' + (mr ? "RTI अर्ज मसुदा तयार करा (ऑफलाईन / छापण्यायोग्य)" : "Printable RTI Application Draft Builder") + '</h2>' +
-          '<p class="text-small muted">' + (mr ? "ही माहिती आपल्या ब्राउझरमधून कुठेही पाठवली जात नाही. केवळ छापण्यासाठी स्वच्छ मसुदा तयार होतो." : "Processed 100% locally in your browser — nothing is uploaded. Prints a ready-to-submit draft.") + '</p>' +
+          '<p class="text-small muted">' + (mr ? "माहिती भरताच उजवीकडे अधिकृत नमुना 'अ' (Form A) तयार होतो. ही माहिती कुठेही पाठवली जात नाही." : "Updates live as a formal RTI Form A sheet on the right. Processed 100% locally — nothing is uploaded.") + '</p>' +
           '<form id="rti-draft-form" novalidate>' +
-            '<div class="field mb-1"><label for="rti-name">' + (mr ? "अर्जदाराचे पूर्ण नाव *" : "Applicant Full Name *") + '</label><input type="text" id="rti-name" required></div>' +
-            '<div class="field mb-1"><label for="rti-address">' + (mr ? "पत्ता व मोबाईल क्रमांक *" : "Postal Address & Mobile *") + '</label><textarea id="rti-address" rows="2" required></textarea></div>' +
+            '<div class="field mb-1"><label for="rti-name">' + (mr ? "अर्जदाराचे पूर्ण नाव *" : "Applicant Full Name *") + '</label><input type="text" id="rti-name" placeholder="' + (mr ? "उदा. राजेश पाटील" : "e.g. Rajesh Patil") + '" required></div>' +
+            '<div class="field mb-1"><label for="rti-address">' + (mr ? "पत्ता व मोबाईल क्रमांक *" : "Postal Address & Mobile *") + '</label><textarea id="rti-address" rows="2" placeholder="' + (mr ? "मु. पो. टाकळी सागज, ता. वैजापूर, मो. 98XXXXXXXX" : "At Post Takali Sagaj, Tal. Vaijapur, Mob. 98XXXXXXXX") + '" required></textarea></div>' +
             '<div class="field mb-1"><label for="rti-bpl">' + (mr ? "दारिद्र्यरेषेखालील (BPL) प्रवर्ग?" : "Are you a BPL cardholder?") + '</label><select id="rti-bpl"><option value="no">' + (mr ? "नाही (₹१० शुल्क लागू)" : "No (₹10 fee applicable)") + '</option><option value="yes">' + (mr ? "होय (शुल्कातून सवलत — प्रत जोडावी)" : "Yes (fee exempt — attach copy)") + '</option></select></div>' +
-            '<div class="field mb-1"><label for="rti-query">' + (mr ? "मागितलेल्या माहितीचा नेमका तपशील व कालावधी *" : "Exact Information Requested & Period *") + '</label><textarea id="rti-query" required placeholder="' + (mr ? "उदा. सन २०२५-२६ मधील १५ वा वित्त आयोग कामांची मंजूर यादी..." : "e.g. Approved works list under 15th Finance Commission for FY 2025-26...") + '"></textarea></div>' +
+            '<div class="field mb-1"><label for="rti-mode">' + (mr ? "माहिती हवी असलेले स्वरूप" : "Preferred Format of Information") + '</label><select id="rti-mode"><option value="copy">' + (mr ? "प्रमाणित छायांकित प्रत (₹२ प्रति पान)" : "Certified photocopy (₹2/page)") + '</option><option value="inspect">' + (mr ? "कार्यालयीन दप्तर प्रत्यक्ष पाहणी" : "Inspection of office records") + '</option><option value="both">' + (mr ? "पाहणी व प्रमाणित प्रत दोन्ही" : "Both inspection & certified copy") + '</option></select></div>' +
+            '<div class="field mb-1"><label for="rti-query">' + (mr ? "मागितलेल्या माहितीचा नेमका तपशील व कालावधी *" : "Exact Information Requested & Period *") + '</label><textarea id="rti-query" rows="4" required placeholder="' + (mr ? "उदा. सन २०२५-२६ मधील १५ वा वित्त आयोग कामांची मंजूर यादी..." : "e.g. Approved works list under 15th Finance Commission for FY 2025-26...") + '"></textarea></div>' +
             '<div id="rti-error" class="field-error mb-1" role="alert"></div>' +
             '<div style="display:flex;gap:0.6rem;flex-wrap:wrap;">' +
-              '<button type="submit" class="btn btn-primary btn-sm">' + (mr ? "मसुदा तयार करा" : "Generate Draft") + '</button>' +
-              '<button type="button" class="btn btn-outline btn-sm" id="btn-rti-print">' + esc(t(D.ui.print)) + '</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">' + (mr ? "मसुदा अद्ययावत करा" : "Update Draft") + '</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-rti-print">' +
+                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>' +
+                '<span>' + (mr ? "छापा / PDF जतन करा" : "Print / Save PDF") + '</span>' +
+              '</button>' +
+              '<button type="button" class="btn btn-outline btn-sm" id="btn-rti-clear">' + (mr ? "रिकामा करा" : "Clear") + '</button>' +
             '</div>' +
           '</form>' +
         '</div>' +
-        '<div class="card print-box">' +
-          '<h2 class="no-print">' + (mr ? "अर्ज पूर्वावलोकन (Preview)" : "Application Draft Preview") + '</h2>' +
-          '<div class="draft-preview" id="rti-preview-box">' + (mr ? "अर्ज मसुदा तयार करण्यासाठी डावीकडील माहिती भरा." : "Fill the form to generate a ready-to-print RTI application draft.") + '</div>' +
+        '<div class="card print-box" id="rti-print-box">' +
+          '<div class="rti-preview-toolbar no-print">' +
+            '<h2 class="mb-0">' + (mr ? "अधिकृत अर्ज पूर्वावलोकन (A4)" : "Official A4 Form A Preview") + '</h2>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="btn-rti-copy">' +
+              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+              '<span>' + (mr ? "कॉपी करा" : "Copy Text") + '</span>' +
+            '</button>' +
+          '</div>' +
+          '<article class="rti-sheet" id="rti-preview-box" aria-label="' + (mr ? "RTI अर्ज नमुना अ" : "RTI Form A printable sheet") + '"></article>' +
         '</div>' +
       '</div></section>';
 
@@ -1156,28 +1229,195 @@
       });
     });
 
-    /* Form A draft builder */
+    /* Form A official A4 live builder & isolated print engine */
     var form = document.getElementById("rti-draft-form");
+    var nameEl = document.getElementById("rti-name");
+    var addrEl = document.getElementById("rti-address");
+    var bplEl = document.getElementById("rti-bpl");
+    var modeEl = document.getElementById("rti-mode");
+    var queryEl = document.getElementById("rti-query");
     var preview = document.getElementById("rti-preview-box");
     var errEl = document.getElementById("rti-error");
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var name = document.getElementById("rti-name").value.trim();
-      var addr = document.getElementById("rti-address").value.trim();
-      var bpl = document.getElementById("rti-bpl").value === "yes";
-      var query = document.getElementById("rti-query").value.trim();
-      if (!name || !addr || !query) {
-        errEl.textContent = mr ? "कृपया नाव, पत्ता आणि मागितलेली माहिती ही तिन्ही आवश्यक क्षेत्रे भरा." : "Please fill in Name, Address, and Information Requested.";
-        return;
+    var refNo = "RTI-TS-" + String(new Date().getFullYear()).slice(-2) + "-" + Date.now().toString().slice(-4);
+
+    function getFormValues() {
+      var modeMap = {
+        copy: mr ? "प्रमाणित छायांकित प्रत (₹२ प्रति पान)" : "Certified photocopy (₹2/page)",
+        inspect: mr ? "कार्यालयीन दप्तर प्रत्यक्ष पाहणी" : "Inspection of office records",
+        both: mr ? "पाहणी व प्रमाणित प्रत दोन्ही" : "Both inspection & certified copy"
+      };
+      return {
+        name: nameEl.value.trim(),
+        addr: addrEl.value.trim(),
+        bpl: bplEl.value === "yes",
+        mode: modeMap[modeEl.value] || modeMap.copy,
+        query: queryEl.value.trim(),
+        today: new Date().toLocaleDateString(mr ? "mr-IN" : "en-IN", { day: "2-digit", month: "2-digit", year: "numeric" })
+      };
+    }
+
+    function buildPlainDraft(v) {
+      var feeTxt = v.bpl
+        ? (mr ? "दारिद्र्यरेषेखालील (BPL) प्रवर्गामुळे शुल्क माफ (प्रमाणपत्र प्रत संलग्न)." : "Exempt (BPL card copy attached).")
+        : (mr ? "₹१० कोर्ट फी स्टॅम्प / रोख पावती / पोस्टल ऑर्डर संलग्न." : "₹10 Court Fee Stamp / Cash Receipt / Postal Order attached.");
+      return mr
+        ? "माहितीचा अधिकार अधिनियम, २००५ — नमुना 'अ' (कलम ६(१))\nसंदर्भ क्र.: " + refNo + " | दिनांक: " + v.today + "\n\nप्रति,\nजनमाहिती अधिकारी (ग्रामसेवक),\nग्रामपंचायत टाकळी सागज, ता. वैजापूर, जि. छत्रपती संभाजीनगर - ४२३७०१.\n\nविषय: माहितीचा अधिकार अधिनियम, २००५ (कलम ६(१)) अंतर्गत माहिती मिळण्याबाबत अर्ज.\n\n१. अर्जदाराचे पूर्ण नाव: " + (v.name || "—") + "\n२. पत्ता व मोबाईल: " + (v.addr || "—") + "\n३. मागितलेल्या माहितीचा तपशील:\n" + (v.query || "—") + "\n४. माहितीचे स्वरूप: " + v.mode + "\n५. अर्ज शुल्क तपशील: " + feeTxt + "\n\nआपला/आपली नम्र,\nस्वाक्षरी: ____________________\n(" + (v.name || "अर्जदाराचे नाव") + ")"
+        : "RTI Act, 2005 — Form A (Section 6(1))\nRef No.: " + refNo + " | Date: " + v.today + "\n\nTo,\nThe Public Information Officer (Gram Sevak),\nGram Panchayat Takali Sagaj, Tal. Vaijapur, Dist. Chhatrapati Sambhajinagar - 423701.\n\nSubject: Application for information under Section 6(1) of the RTI Act, 2005.\n\n1. Applicant Full Name: " + (v.name || "—") + "\n2. Address & Mobile: " + (v.addr || "—") + "\n3. Particulars of Information Requested:\n" + (v.query || "—") + "\n4. Preferred Format: " + v.mode + "\n5. Fee Status: " + feeTxt + "\n\nYours faithfully,\nSignature: ____________________\n(" + (v.name || "Applicant Name") + ")";
+    }
+
+    function renderRtiSheet() {
+      var v = getFormValues();
+      if (errEl.textContent && v.name && v.addr && v.query) {
+        errEl.textContent = "";
+      }
+      var nameHtml = v.name ? esc(v.name) : '<span class="rti-blank">' + (mr ? "(अर्जदाराचे पूर्ण नाव येथे दिसेल)" : "(Applicant name will appear here)") + '</span>';
+      var addrHtml = v.addr ? esc(v.addr).replace(/\n/g, "<br>") : '<span class="rti-blank">' + (mr ? "(पत्ता व मोबाईल क्रमांक)" : "(Postal address & mobile number)") + '</span>';
+      var queryHtml = v.query ? esc(v.query).replace(/\n/g, "<br>") : '<span class="rti-blank">' + (mr ? "(मागितलेल्या माहितीचा नेमका तपशील व कालावधी)" : "(Exact particulars of information requested & period)") + '</span>';
+      var feeText = v.bpl
+        ? (mr ? "होय — BPL प्रवर्गामुळे ₹१० शुल्क माफ (प्रमाणपत्राची छायांकित प्रत संलग्न)." : "Yes — Fee exempt under BPL category (copy of BPL card attached).")
+        : (mr ? "नाही — ₹१० अर्ज शुल्क (कोर्ट फी स्टॅम्प / रोख पावती / IPO) संलग्न." : "No — ₹10 application fee (Court Fee Stamp / Cash Receipt / IPO) attached.");
+      var declText = mr
+        ? "मी याद्वारे घोषित करतो/करते की, माहितीचा अधिकार अधिनियम, २००५ च्या कलम ६(१) नुसार मागितलेली माहिती जनहितासाठी व वैयक्तिक वापरासाठी आहे. महाराष्ट्र RTI नियमांनुसार अतिरिक्त नक्कल शुल्क (लागू असल्यास) भरण्यास मी तयार आहे."
+        : "I hereby request the above information under Section 6(1) of the RTI Act, 2005, and confirm readiness to pay applicable additional copying charges as prescribed under Maharashtra RTI Rules.";
+
+      preview.innerHTML =
+        '<header class="rti-sheet-head">' +
+          '<img src="assets/images/gp-seal.svg" alt="" class="rti-sheet-seal" width="46" height="46" decoding="async" aria-hidden="true">' +
+          '<div>' +
+            '<div class="rti-sheet-eyebrow">' + (mr ? "माहितीचा अधिकार अधिनियम, २००५ • नमुना 'अ' (कलम ६(१))" : "Right to Information Act, 2005 • Form A (Section 6(1))") + '</div>' +
+            '<div class="rti-sheet-title">' + esc(t(D.meta.gpName)) + '</div>' +
+            '<div class="rti-sheet-sub">' + (mr ? "ता. वैजापूर, जि. छत्रपती संभाजीनगर, महाराष्ट्र - ४२३७०१" : "Tal. Vaijapur, Dist. Chhatrapati Sambhajinagar, Maharashtra - 423701") + '</div>' +
+          '</div>' +
+        '</header>' +
+
+        '<div class="rti-sheet-meta">' +
+          '<span><strong>' + (mr ? "संदर्भ क्र.:" : "Ref No.:") + '</strong> ' + esc(refNo) + '</span>' +
+          '<span><strong>' + (mr ? "दिनांक:" : "Date:") + '</strong> ' + esc(v.today) + '</span>' +
+        '</div>' +
+
+        '<div class="rti-sheet-to">' +
+          '<strong>' + (mr ? "प्रति," : "To,") + '</strong><br>' +
+          (mr ? "जनमाहिती अधिकारी (ग्रामसेवक / ग्रामपंचायत अधिकारी),<br>ग्रामपंचायत टाकळी सागज, ता. वैजापूर, जि. छत्रपती संभाजीनगर - ४२३७०१." : "The Public Information Officer (Gram Sevak / GP Officer),<br>Gram Panchayat Takali Sagaj, Tal. Vaijapur, Dist. Chhatrapati Sambhajinagar - 423701.") +
+        '</div>' +
+
+        '<div class="rti-sheet-subject">' +
+          '<strong>' + (mr ? "विषय:" : "Subject:") + '</strong> ' +
+          (mr ? "माहितीचा अधिकार अधिनियम, २००५ च्या कलम ६(१) अंतर्गत माहिती मिळण्याबाबत अर्ज." : "Application for information under Section 6(1) of the RTI Act, 2005.") +
+        '</div>' +
+
+        '<table class="rti-sheet-table">' +
+          '<tbody>' +
+            '<tr><th scope="row">' + (mr ? "१. अर्जदाराचे पूर्ण नाव" : "1. Applicant Name") + '</th><td>' + nameHtml + '</td></tr>' +
+            '<tr><th scope="row">' + (mr ? "२. पत्ता व मोबाईल" : "2. Address & Mobile") + '</th><td>' + addrHtml + '</td></tr>' +
+            '<tr><th scope="row">' + (mr ? "३. मागितलेली माहिती व कालावधी" : "3. Information Requested") + '</th><td class="rti-query-cell">' + queryHtml + '</td></tr>' +
+            '<tr><th scope="row">' + (mr ? "४. माहितीचे स्वरूप" : "4. Preferred Format") + '</th><td>' + esc(v.mode) + '</td></tr>' +
+            '<tr><th scope="row">' + (mr ? "५. अर्ज शुल्क व BPL स्थिती" : "5. Fee / BPL Status") + '</th><td>' + esc(feeText) + '</td></tr>' +
+          '</tbody>' +
+        '</table>' +
+
+        '<p class="rti-sheet-decl">' + esc(declText) + '</p>' +
+
+        '<div class="rti-sheet-sign">' +
+          '<div>' +
+            '<div><strong>' + (mr ? "ठिकाण:" : "Place:") + '</strong> ' + (mr ? "टाकळी सागज" : "Takali Sagaj") + '</div>' +
+            '<div><strong>' + (mr ? "दिनांक:" : "Date:") + '</strong> ' + esc(v.today) + '</div>' +
+          '</div>' +
+          '<div class="rti-sign-block">' +
+            '<div class="rti-sign-line"></div>' +
+            '<div><strong>' + (mr ? "अर्जदाराची स्वाक्षरी" : "Signature of Applicant") + '</strong></div>' +
+            '<div>(' + (v.name ? esc(v.name) : (mr ? "अर्जदाराचे नाव" : "Applicant Name")) + ')</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="rti-ack-slip">' +
+          '<div class="rti-ack-title">' + (mr ? "पोचपावती (अर्जदारास स्वाक्षरी व शिक्क्यानिशी परत द्यावयाची प्रत)" : "Acknowledgement Slip (To be stamped & returned to Applicant)") + '</div>' +
+          '<div class="rti-ack-grid">' +
+            '<span><strong>' + (mr ? "संदर्भ क्र.:" : "Ref:") + '</strong> ' + esc(refNo) + '</span>' +
+            '<span><strong>' + (mr ? "स्वीकृती दि.:" : "Received Date:") + '</strong> ____________</span>' +
+            '<span><strong>' + (mr ? "अर्जदार:" : "Applicant:") + '</strong> ' + (v.name ? esc(v.name) : "__________________") + '</span>' +
+            '<span><strong>' + (mr ? "कार्यालयीन शिक्का / स्वाक्षरी:" : "PIO Seal / Sign:") + '</strong> ____________</span>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function validateRtiForm(focusFirst) {
+      var v = getFormValues();
+      if (!v.name) {
+        errEl.textContent = mr ? "कृपया छापण्यापूर्वी अर्जदाराचे पूर्ण नाव भरा." : "Please enter Applicant Full Name before printing.";
+        if (focusFirst) nameEl.focus();
+        return false;
+      }
+      if (!v.addr) {
+        errEl.textContent = mr ? "कृपया पत्ता व मोबाईल क्रमांक भरा." : "Please enter Postal Address & Mobile number.";
+        if (focusFirst) addrEl.focus();
+        return false;
+      }
+      if (!v.query) {
+        errEl.textContent = mr ? "कृपया मागितलेल्या माहितीचा नेमका तपशील भरा." : "Please enter the exact information requested.";
+        if (focusFirst) queryEl.focus();
+        return false;
       }
       errEl.textContent = "";
-      var today = new Date().toLocaleDateString(mr ? "mr-IN" : "en-IN");
-      preview.textContent = mr
-        ? "प्रति,\nजनमाहिती अधिकारी (ग्रामसेवक),\nग्रामपंचायत टाकळी सागज,\nता. वैजापूर, जि. छत्रपती संभाजीनगर - ४२३७०१.\n\nदिनांक: " + today + "\nविषय: माहितीचा अधिकार अधिनियम, २००५ (कलम ६(१)) अंतर्गत माहिती मिळण्याबाबत अर्ज.\n\nअर्जदाराचे नाव: " + name + "\nपत्ता व संपर्क: " + addr + "\n\nमागितलेली माहिती:\n" + query + "\n\nअर्ज शुल्क तपशील: " + (bpl ? "दारिद्र्यरेषेखालील (BPL) प्रवर्गामुळे शुल्क माफ (प्रमाणपत्र प्रत संलग्न)." : "₹१० कोर्ट फी स्टॅम्प / रोख पावती / पोस्टल ऑर्डर संलग्न.") + "\n\nआपला/आपली नम्र,\n\nस्वाक्षरी: ____________________\n(" + name + ")"
-        : "To,\nThe Public Information Officer (Gram Sevak),\nGram Panchayat Takali Sagaj,\nTal. Vaijapur, Dist. Chhatrapati Sambhajinagar - 423701.\n\nDate: " + today + "\nSubject: Application for information under Section 6(1) of the RTI Act, 2005.\n\nApplicant Name: " + name + "\nAddress & Contact: " + addr + "\n\nParticulars of Information Requested:\n" + query + "\n\nFee Status: " + (bpl ? "Exempt (BPL card copy attached)." : "₹10 Court Fee Stamp / Cash Receipt / Postal Order attached.") + "\n\nYours faithfully,\n\nSignature: ____________________\n(" + name + ")";
-      I.announce(mr ? "RTI अर्ज मसुदा तयार झाला आहे." : "RTI draft generated.");
+      return true;
+    }
+
+    function printRtiOnly() {
+      renderRtiSheet();
+      if (!validateRtiForm(true)) return;
+
+      document.body.classList.add("printing-rti");
+      var cleanupDone = false;
+      var cleanup = function () {
+        if (cleanupDone) return;
+        cleanupDone = true;
+        document.body.classList.remove("printing-rti");
+        window.removeEventListener("afterprint", cleanup);
+      };
+      window.addEventListener("afterprint", cleanup);
+      window.setTimeout(function () {
+        window.print();
+        window.setTimeout(cleanup, 1200);
+      }, 60);
+    }
+
+    [nameEl, addrEl, bplEl, modeEl, queryEl].forEach(function (el) {
+      el.addEventListener("input", renderRtiSheet);
+      el.addEventListener("change", renderRtiSheet);
     });
-    document.getElementById("btn-rti-print").addEventListener("click", function () { window.print(); });
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      renderRtiSheet();
+      if (!validateRtiForm(true)) return;
+      I.announce(mr ? "RTI अर्ज मसुदा तयार झाला आहे. आता 'छापा / PDF जतन करा' दाबा." : "RTI Form A draft updated. Click Print / Save PDF.");
+    });
+
+    document.getElementById("btn-rti-print").addEventListener("click", printRtiOnly);
+
+    document.getElementById("btn-rti-clear").addEventListener("click", function () {
+      form.reset();
+      errEl.textContent = "";
+      renderRtiSheet();
+      nameEl.focus();
+    });
+
+    document.getElementById("btn-rti-copy").addEventListener("click", function () {
+      if (!validateRtiForm(true)) return;
+      var text = buildPlainDraft(getFormValues());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          I.announce(mr ? "RTI अर्ज मजकूर क्लिपबोर्डवर कॉपी झाला." : "RTI draft text copied to clipboard.");
+          var btn = document.getElementById("btn-rti-copy").querySelector("span");
+          if (btn) {
+            var old = btn.textContent;
+            btn.textContent = mr ? "कॉपी झाले ✓" : "Copied ✓";
+            window.setTimeout(function () { btn.textContent = old; }, 1800);
+          }
+        });
+      }
+    });
+
+    renderRtiSheet();
   }
 
   /* ============================ PAGE: CONTACT ============================ */
@@ -1205,6 +1445,7 @@
           '<p class="mb-1"><strong>' + (mr ? "भौगोलिक निर्देशांक:" : "Coordinates:") + '</strong> ' + esc(D.meta.coordinates.lat) + '° N, ' + esc(D.meta.coordinates.lng) + '° E</p>' +
           '<div style="display:flex;gap:0.6rem;flex-wrap:wrap;">' +
             '<a class="btn btn-outline btn-sm" href="https://www.openstreetmap.org/?mlat=' + encodeURIComponent(D.meta.coordinates.lat) + '&mlon=' + encodeURIComponent(D.meta.coordinates.lng) + '#map=14/' + encodeURIComponent(D.meta.coordinates.lat) + '/' + encodeURIComponent(D.meta.coordinates.lng) + '" target="_blank" rel="noopener noreferrer" data-external="true">' + (mr ? "OpenStreetMap वर स्थान पहा" : "View on OpenStreetMap") + ' ↗</a>' +
+            (D.meta.mapDirectionsUrl ? '<a class="btn btn-primary btn-sm" href="' + esc(D.meta.mapDirectionsUrl) + '" target="_blank" rel="noopener noreferrer" data-external="true">' + (mr ? "Google Maps वर दिशा" : "Open in Google Maps") + ' ↗</a>' : '') +
             '<a class="btn btn-secondary btn-sm" href="https://psvaijapur.in" target="_blank" rel="noopener noreferrer" data-external="true">' + (mr ? "पंचायत समिती वैजापूर" : "PS Vaijapur") + ' ↗</a>' +
           '</div>' +
         '</div>' +
@@ -1231,7 +1472,27 @@
         '</div>' +
       '</div></section>' +
 
-      '<section class="section section-alt" id="helplines"><div class="container">' +
+      (D.meta.mapEmbedUrl
+        ? '<section class="section section-alt" id="location-map" aria-labelledby="map-heading"><div class="container">' +
+            '<div class="section-header">' +
+              sectionHeading("map-heading", KPI_ICONS.map, mr ? "ग्रामपंचायत स्थान नकाशा (Google Maps)" : "Gram Panchayat Location Map") +
+              '<p class="section-subtitle">' + esc(t(D.meta.officeAddress)) + '</p>' +
+            '</div>' +
+            '<div class="map-embed-card" data-aos="fade-up">' +
+              '<div class="map-embed-head">' +
+                '<span class="map-embed-badge">' + (mr ? "उपग्रह दृश्य (Satellite View)" : "Interactive Satellite Map") + '</span>' +
+                (D.meta.mapDirectionsUrl
+                  ? '<a class="btn btn-outline btn-sm" href="' + esc(D.meta.mapDirectionsUrl) + '" target="_blank" rel="noopener noreferrer" data-external="true">' + (mr ? "मोठ्या नकाशावर उघडा" : "Open Larger Map") + ' ↗</a>'
+                  : '') +
+              '</div>' +
+              '<div class="map-embed-wrap">' +
+                '<iframe class="map-embed-frame" src="' + esc(D.meta.mapEmbedUrl) + '" title="' + esc(t(D.meta.gpName)) + ' — ' + (mr ? "Google Maps स्थान नकाशा" : "Google Maps Location") + '" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+              '</div>' +
+            '</div>' +
+          '</div></section>'
+        : '') +
+
+      '<section class="section" id="helplines"><div class="container">' +
         '<div class="section-header">' + sectionHeading("", UI_SVG.phone, mr ? "आपत्कालीन व महत्त्वाचे टोल-फ्री क्रमांक" : "Emergency & Important Helplines") + '</div>' +
         '<div class="helpline-grid">' +
           D.helplines.map(function (h) {
@@ -1512,6 +1773,18 @@
     root.querySelectorAll(".filter-bar").forEach(function (el) {
       setAos(el, "fade-up", 40, 650);
     });
+    root.querySelectorAll(".chip-group").forEach(function (el) {
+      setAos(el, "fade-up", 80, 650);
+    });
+    root.querySelectorAll(".callout").forEach(function (el) {
+      setAos(el, "fade-up", 50, 680);
+    });
+    root.querySelectorAll("#notices-list-mount").forEach(function (el) {
+      setAos(el, "fade-up", 60, 720);
+      el.querySelectorAll(".notice-row").forEach(function (row, idx) {
+        setAos(row, "fade-up", Math.min(idx, 5) * 65, 650);
+      });
+    });
 
     /* Directional split panels (Leadership / Notice Board, Profile / Hierarchy, Forms) */
     var isWide = window.innerWidth >= 860;
@@ -1521,13 +1794,13 @@
       if (kids[1]) setAos(kids[1], isWide ? "fade-left" : "fade-up", 120, 800);
     });
 
-    /* Clearly visible staggered cards across all grids (skip dynamic live-filter containers) */
+    /* Clearly visible staggered cards across all grids (including schemes) */
     root.querySelectorAll(".grid, .helpline-grid, .gallery-grid, .hierarchy-list").forEach(function (grid) {
-      if (grid.id === "schemes-grid" || grid.id === "notices-list-mount") return;
       Array.prototype.slice.call(grid.children).forEach(function (child, idx) {
         var anim = child.classList.contains("story-card") ? "zoom-in-up" : "fade-up";
         var step = child.classList.contains("story-card") ? 130 : 80;
-        setAos(child, anim, (idx % 5) * step, 720);
+        var cols = grid.id === "schemes-grid" ? (window.innerWidth >= 600 ? 2 : 1) : 5;
+        setAos(child, anim, (idx % cols) * step, 720);
       });
     });
 
@@ -1637,7 +1910,6 @@
     });
 
     root.querySelectorAll(".grid, .helpline-grid, .gallery-grid, .hierarchy-list").forEach(function (grid) {
-      if (grid.id === "schemes-grid" || grid.id === "notices-list-mount") return;
       Array.prototype.slice.call(grid.children).forEach(function (child, idx) {
         mark(child, "", (idx % 5) * 75);
       });
@@ -1683,15 +1955,217 @@
     window.addEventListener("hashchange", activeCheckVisible);
   }
 
+  var tableHintBound = false;
+  function updateTableScrollHints() {
+    var mr = window.GP_I18N.getLang() === "mr";
+    var label = mr ? "← पूर्ण तक्ता पाहण्यासाठी आडवे स्क्रोल करा →" : "← Scroll horizontally to view full table →";
+    document.querySelectorAll(".table-wrap").forEach(function (wrap) {
+      var prev = wrap.previousElementSibling;
+      var hint = prev && prev.classList.contains("table-scroll-hint") ? prev : null;
+      if (!hint) {
+        hint = document.createElement("div");
+        hint.className = "table-scroll-hint no-print";
+        hint.setAttribute("aria-hidden", "true");
+        wrap.parentNode.insertBefore(hint, wrap);
+      }
+      hint.textContent = label;
+      var overflows = wrap.scrollWidth > wrap.clientWidth + 4;
+      hint.classList.toggle("is-visible", overflows);
+      wrap.classList.toggle("has-scroll-hint", overflows);
+      if (overflows) {
+        wrap.setAttribute("tabindex", "0");
+      } else {
+        wrap.removeAttribute("tabindex");
+      }
+    });
+  }
+
+  function initTableScrollHints() {
+    updateTableScrollHints();
+    window.setTimeout(updateTableScrollHints, 120);
+    if (!tableHintBound) {
+      tableHintBound = true;
+      var rt;
+      window.addEventListener("resize", function () {
+        window.clearTimeout(rt);
+        rt = window.setTimeout(updateTableScrollHints, 120);
+      }, { passive: true });
+    }
+  }
+
+  /* Smooth Civic Page Loader Dismissal (min 220ms paint, max 1200ms safety cap) */
+  var loaderStart = Date.now();
+  var loaderHidden = false;
+  function hidePageLoader() {
+    if (loaderHidden) return;
+    loaderHidden = true;
+    var el = document.getElementById("gp-page-loader");
+    if (!el) return;
+    if (prefersReducedMotion()) {
+      el.remove();
+      return;
+    }
+    var wait = Math.max(0, 220 - (Date.now() - loaderStart));
+    window.setTimeout(function () {
+      el.classList.add("is-done");
+      el.setAttribute("aria-hidden", "true");
+      window.setTimeout(function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 420);
+    }, wait);
+  }
+
+  /* Smart Hover/Focus Prefetch for Faster Multi-Page Navigation (http/https only) */
+  var prefetchedUrls = {};
+  var prefetchBound = false;
+  function initLinkPrefetch() {
+    if (prefetchBound) return;
+    prefetchBound = true;
+    if (location.protocol !== "http:" && location.protocol !== "https:") return;
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn && (conn.saveData || (conn.effectiveType && /2g/i.test(conn.effectiveType)))) return;
+
+    function queuePrefetch(ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (!a || a.getAttribute("data-external") === "true" || a.getAttribute("target") === "_blank") return;
+      var raw = a.getAttribute("href") || "";
+      if (!raw || raw.charAt(0) === "#" || raw.indexOf("mailto:") === 0 || raw.indexOf("tel:") === 0) return;
+      var clean = raw.split("#")[0];
+      if (!clean || !/\.html$/i.test(clean) || prefetchedUrls[clean]) return;
+      prefetchedUrls[clean] = true;
+      var link = document.createElement("link");
+      link.rel = "prefetch";
+      link.href = clean;
+      document.head.appendChild(link);
+    }
+    document.addEventListener("pointerenter", queuePrefetch, true);
+    document.addEventListener("focusin", queuePrefetch, true);
+  }
+
+  /* Lightweight Back-to-Top Floating Button */
+  function initBackToTop() {
+    var btn = document.getElementById("btn-back-top");
+    var mr = window.GP_I18N.getLang() === "mr";
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "btn-back-top";
+      btn.className = "back-to-top no-print";
+      btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>';
+      document.body.appendChild(btn);
+      btn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      });
+      var onScrollTop = function () {
+        btn.classList.toggle("is-visible", window.scrollY > 420);
+      };
+      window.addEventListener("scroll", onScrollTop, { passive: true });
+      onScrollTop();
+    }
+    btn.setAttribute("aria-label", mr ? "वर जा" : "Back to top");
+    btn.setAttribute("title", mr ? "वर जा" : "Back to top");
+  }
+
+  /* First-Visit Creative Welcome Splash (4.6s once per session, skipped on return visits) */
+  var welcomeInitDone = false;
+  function initWelcomeSplash() {
+    if (welcomeInitDone) return;
+    welcomeInitDone = true;
+    var splash = document.getElementById("gp-welcome-splash");
+    if (!splash) return;
+
+    var seen = false;
+    try { seen = sessionStorage.getItem("gp_ts_welcome_seen") === "1"; } catch (_) { seen = true; }
+    if (seen || document.documentElement.classList.contains("skip-welcome") || prefersReducedMotion()) {
+      document.documentElement.classList.remove("show-welcome");
+      document.documentElement.classList.add("skip-welcome");
+      if (splash.parentNode) splash.parentNode.removeChild(splash);
+      return;
+    }
+
+    /* Mark seen immediately so navigating away and returning home never replays it */
+    try { sessionStorage.setItem("gp_ts_welcome_seen", "1"); } catch (_) {}
+
+    var W = (window.GP_DATA.home && window.GP_DATA.home.welcome) || {};
+    var I = window.GP_I18N;
+    var t = I.t;
+    var duration = typeof W.durationMs === "number" ? W.durationMs : 4600;
+    splash.style.setProperty("--welcome-duration", duration + "ms");
+
+    var eye = document.getElementById("welcome-eyebrow");
+    var l1 = document.getElementById("welcome-line-1");
+    var l2 = document.getElementById("welcome-line-2");
+    var tag = document.getElementById("welcome-tagline");
+    var skipBtn = document.getElementById("btn-welcome-skip");
+    if (eye && W.eyebrow) eye.textContent = t(W.eyebrow);
+    if (l1 && W.line1) l1.textContent = t(W.line1);
+    if (l2 && W.line2) l2.textContent = t(W.line2);
+    if (tag && W.tagline) tag.textContent = t(W.tagline);
+    if (skipBtn && W.skip) skipBtn.textContent = t(W.skip);
+
+    var dismissed = false;
+    var timerId = null;
+    function dismissWelcome() {
+      if (dismissed) return;
+      dismissed = true;
+      if (timerId) window.clearTimeout(timerId);
+      window.removeEventListener("keydown", onKey);
+      splash.classList.add("is-exiting");
+      splash.setAttribute("aria-hidden", "true");
+      document.documentElement.classList.remove("show-welcome");
+      window.setTimeout(function () {
+        document.documentElement.classList.add("skip-welcome");
+        if (splash.parentNode) splash.parentNode.removeChild(splash);
+        if (window.AOS && typeof window.AOS.refresh === "function") window.AOS.refresh();
+      }, 760);
+    }
+
+    function onKey(ev) {
+      if (ev.key === "Escape") dismissWelcome();
+    }
+
+    if (skipBtn) skipBtn.addEventListener("click", dismissWelcome);
+    window.addEventListener("keydown", onKey);
+    timerId = window.setTimeout(dismissWelcome, duration);
+  }
+
+  /* Ensure bfcache back-navigation never shows the splash again */
+  window.addEventListener("pageshow", function (ev) {
+    if (ev.persisted) {
+      var splash = document.getElementById("gp-welcome-splash");
+      document.documentElement.classList.remove("show-welcome");
+      document.documentElement.classList.add("skip-welcome");
+      if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+    }
+  });
+
   window.GP_RENDER_ALL = function () {
+    initWelcomeSplash();
+    var loader = document.getElementById("gp-page-loader");
+    if (loader && window.GP_I18N.getLang() === "en") {
+      var lt = loader.querySelector(".gp-loader-title");
+      var ls = loader.querySelector(".gp-loader-sub");
+      if (lt) lt.textContent = window.GP_DATA.meta.gpName.en;
+      if (ls) ls.textContent = "Tal. Vaijapur • Dist. Chhatrapati Sambhajinagar";
+    }
     window.GP_LAYOUT.renderChrome();
     renderCurrentPage();
+    initTableScrollHints();
     initScrollAnimations();
+    initBackToTop();
+    initLinkPrefetch();
   };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", window.GP_RENDER_ALL);
   } else {
     window.GP_RENDER_ALL();
+  }
+
+  if (document.readyState === "complete") {
+    hidePageLoader();
+  } else {
+    window.addEventListener("load", hidePageLoader, { once: true });
+    window.setTimeout(hidePageLoader, 1200);
   }
 })();

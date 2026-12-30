@@ -21,15 +21,15 @@
   --stripe-green: #138808;
 
   /* Neutrals & Surfaces */
-  --color-bg: #f6f7f4;               /* Warm airy civic stone canvas */
-  --color-bg-alt: #edf1ec;
+  --color-bg: #f7fafc;               /* Crisp airy cool-white canvas */
+  --color-bg-alt: #f0f6fb;
   --color-surface: #ffffff;
   --color-surface-elevated: #ffffff;
-  --color-text: #16202e;             /* Crisp slate ink (15.4:1) */
-  --color-text-muted: #4b5869;       /* Refined slate muted (7.0:1) */
+  --color-text: #0f1f33;             /* Crisp slate ink (16:1) */
+  --color-text-muted: #4c5d72;       /* Refined slate muted (6.6:1) */
   --color-text-inverse: #ffffff;
-  --color-border: #dce3da;
-  --color-border-strong: #9aa89b;
+  --color-border: #e1eaf3;
+  --color-border-strong: #9fb3c8;
 
   /* Semantic Status Colors (always paired with text/icons) */
   --color-success: #145a32;
@@ -55,12 +55,12 @@
   /* Layout, Radii & Soft Architectural Depth (Full-Screen Fluid) */
   --container-max: 100%;
   --container-pad: clamp(0.875rem, 2.8vw, 3.25rem);
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --shadow-sm: 0 2px 6px rgba(11, 43, 74, 0.05), 0 1px 2px rgba(11, 43, 74, 0.04);
-  --shadow-md: 0 10px 28px -8px rgba(11, 43, 74, 0.11), 0 2px 6px rgba(11, 43, 74, 0.04);
-  --shadow-lg: 0 22px 48px -14px rgba(11, 43, 74, 0.22), 0 4px 12px rgba(11, 43, 74, 0.06);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 4px 14px -4px rgba(10, 42, 74, 0.06), 0 1px 3px rgba(10, 42, 74, 0.03);
+  --shadow-md: 0 16px 38px -16px rgba(10, 42, 74, 0.14), 0 3px 10px rgba(10, 42, 74, 0.04);
+  --shadow-lg: 0 24px 52px -16px rgba(10, 42, 74, 0.2), 0 6px 16px rgba(10, 42, 74, 0.05);
 
   /* Footer & Utility Bar */
   --topbar-bg: #071b30;

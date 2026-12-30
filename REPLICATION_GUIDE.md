@@ -11,7 +11,7 @@ All CSS, JS, and images use **relative paths**, so nothing breaks regardless of 
 
 ## Step 2: Update `js/village-data.js` (Single Source of Truth)
 Open `js/village-data.js` in the new folder and replace:
-1. **`meta`**: `gpName`, `gpShortName`, `lgdName`, `taluka`, `talukaCode`, `district`, `districtCode`, `pinCode`, `regionalPostOffice`, `villageLgdCode`, `gpLgdCode`, `coordinates`, `distanceVaijapurKm`, `officeAddress`, `officeHours`, `emailPlaceholder`, `phonePlaceholder`, `wim`, `lastUpdated`, `lastUpdatedDisplay`.
+1. **`meta`**: `gpName`, `gpShortName`, `lgdName`, `taluka`, `talukaCode`, `district`, `districtCode`, `pinCode`, `regionalPostOffice`, `villageLgdCode`, `gpLgdCode`, `coordinates`, `mapEmbedUrl`, `mapDirectionsUrl`, `distanceVaijapurKm`, `officeAddress`, `officeHours`, `emailPlaceholder`, `phonePlaceholder`, `wim`, `lastUpdated`, `lastUpdatedDisplay`.
 2. **`census`**: Update Census 2011 values (total/male/female population, households, area, sex ratio, literacy, SC/ST, workers, cultivators, agri labourers) from the official Census / LGD directory.
 3. **`nearbyVillages`**: Update neighboring village names, distances, and directions.
 4. **`officials`, `wards`, `committees`**: Fill verified names, terms, seat categories, and office contact numbers. Set `officials[].photo` to a relative `3:4` passport-size photo path (e.g., `"assets/images/sarpanch.jpg"`); leaving it empty displays `assets/images/official-placeholder.svg`.
@@ -36,7 +36,7 @@ Update `sitemap.xml` and `robots.txt` with the live HTTPS domain once deployed.
 ## Step 5: Security & GIGW 3.0 Go-Live Requirements
 1. Serve strictly over **HTTPS (TLS 1.2+)**.
 2. Configure HTTP security headers on your static host (`_headers` / Nginx / Apache):
-   - `Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://unpkg.com; base-uri 'self'; frame-ancestors 'none'`
+   - `Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://unpkg.com; frame-src https://www.google.com; base-uri 'self'; frame-ancestors 'none'`
    - `Strict-Transport-Security: max-age=31536000; includeSubDomains`
    - `X-Content-Type-Options: nosniff`
    - `Referrer-Policy: strict-origin-when-cross-origin`

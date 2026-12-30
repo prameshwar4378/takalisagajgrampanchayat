@@ -40,6 +40,8 @@ window.GP_DATA = {
     villageLgdCode: "549129",
     gpLgdCode: "171063",
     coordinates: { lat: "19.8874", lng: "74.8472" },
+    mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1558.227389302366!2d74.86069523503555!3d19.883644233935932!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sin!4v1798592585677!5m2!1sen!2sin",
+    mapDirectionsUrl: "https://www.google.com/maps/search/?api=1&query=19.883644233935932,74.86069523503555",
     distanceVaijapurKm: "17",
     distanceDistrictKm: "65",
     nearestRailway: { mr: "परसोडा रेल्वे स्थानक (PSD) — सुमारे 7.9 कि.मी.", en: "Parsoda Railway Station (PSD) — ~7.9 km" },
@@ -229,13 +231,33 @@ window.GP_DATA = {
       }
     ],
     quickServices: [
-      { iconKey: "cert", title: { mr: "जन्म / मृत्यू / विवाह दाखला", en: "Birth / Death / Marriage Cert." }, desc: { mr: "आवश्यक कागदपत्रे, कालमर्यादा व अर्ज मार्गदर्शक", en: "Required documents, RTS timeline & checklist" }, href: "services.html#checklist" },
+      { iconKey: "cert", title: { mr: "जन्म / मृत्यू / विवाह दाखला", en: "Birth / Death / Marriage Cert." }, desc: { mr: "विहित कालमर्यादा, शुल्क व सेवा तपशील", en: "RTS timeframe, fee & service details" }, href: "services.html#rts-table" },
       { iconKey: "home", title: { mr: "नमुना ८ उतारा व कर भरणा", en: "Namuna 8 & Tax Info" }, desc: { mr: "मालमत्ता कर, पाणीपट्टी व ना-देय प्रमाणपत्र", en: "Property tax, water charges & No-Dues certificate" }, href: "services.html#rts-table" },
       { iconKey: "charter", title: { mr: "नागरिकांची सनद (RTS)", en: "Citizen Charter (RTS 2015)" }, desc: { mr: "महाराष्ट्र लोकसेवा हक्क अधिनियम वेळापत्रक व अपील", en: "Notified services, timelines & appellate authorities" }, href: "services.html#rts-table" },
       { iconKey: "scheme", title: { mr: "शासकीय योजना व पात्रता", en: "Government Schemes" }, desc: { mr: "आवास, मनरेगा, स्वच्छ भारत, जल जीवन मिशन व पीएम-किसान", en: "PMAY-G, MGNREGA, SBM-G, JJM, PM-KISAN & more" }, href: "schemes.html" },
       { iconKey: "budget", title: { mr: "अर्थसंकल्प व विकासकामे", en: "Budget & Works (GPDP)" }, desc: { mr: "१५ वा वित्त आयोग, निधी वापर व प्रगती नोंदवही", en: "15th FC grants, utilization & works register" }, href: "finance.html" },
       { iconKey: "rti", title: { mr: "माहितीचा अधिकार (RTI)", en: "RTI Act 17 Manuals" }, desc: { mr: "कलम ४(१)(ब) स्वयंप्रकटीकरण व अर्ज मसुदा", en: "Section 4(1)(b) disclosures & printable Form A" }, href: "rti.html" }
-    ]
+    ],
+    welcome: {
+      durationMs: 4600,
+      eyebrow: {
+        mr: "महाराष्ट्र शासन • ता. वैजापूर • जि. छत्रपती संभाजीनगर",
+        en: "Maharashtra • Tal. Vaijapur • Dist. Chhatrapati Sambhajinagar"
+      },
+      line1: {
+        mr: "ग्रामपंचायत टाकळी सागज",
+        en: "Gram Panchayat Takali Sagaj"
+      },
+      line2: {
+        mr: "मध्ये आपले मनःपूर्वक स्वागत आहे!",
+        en: "warmly welcomes you!"
+      },
+      tagline: {
+        mr: "पारदर्शक प्रशासन • डिजिटल ग्रामपंचायत • लोकसहभाग",
+        en: "Transparent Governance • Digital Village • Citizen First"
+      },
+      skip: { mr: "पुढे जा →", en: "Skip Intro →" }
+    }
   },
 
   /* Administrative Hierarchy */
@@ -703,7 +725,7 @@ window.GP_DATA = {
   faqs: [
     {
       q: { mr: "जन्म किंवा मृत्यू दाखल्यासाठी कुठे अर्ज करावा?", en: "Where should I apply for a Birth or Death certificate?" },
-      a: { mr: "आपण ग्रामपंचायत टाकळी सागज कार्यालयात कार्यालयीन वेळेत किंवा अधिकृत आपले सरकार पोर्टलवर (aaplesarkar.mahaonline.gov.in) अर्ज करू शकता. आवश्यक कागदपत्रांची छापण्यायोग्य यादी 'नागरिक सेवा व सनद' पृष्ठावर आहे.", en: "Apply at the Gram Panchayat office during working hours or online via Aaple Sarkar (aaplesarkar.mahaonline.gov.in). Print the full document checklist on the Services & Charter page." }
+      a: { mr: "आपण ग्रामपंचायत टाकळी सागज कार्यालयात कार्यालयीन वेळेत किंवा अधिकृत आपले सरकार पोर्टलवर (aaplesarkar.mahaonline.gov.in) अर्ज करू शकता. कालमर्यादा व अपील तपशील 'नागरिक सेवा व सनद' पृष्ठावर आहेत.", en: "Apply at the Gram Panchayat office during working hours or online via Aaple Sarkar (aaplesarkar.mahaonline.gov.in). View timelines and appellate details on the Services & Charter page." }
     },
     {
       q: { mr: "सेवा वेळेत न मिळाल्यास अपील कुठे करावे?", en: "Where can I appeal if a notified service is delayed?" },

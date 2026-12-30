@@ -42,6 +42,10 @@
     var esc = I.esc;
     var lang = I.getLang();
     var activePage = document.body.getAttribute("data-page") || "home";
+    /* Once any inner page is visited in this session, skip the first-visit welcome splash when returning home */
+    if (activePage !== "home") {
+      try { sessionStorage.setItem("gp_ts_welcome_seen", "1"); } catch (_) {}
+    }
     var headerMount = document.getElementById("gp-header-mount");
     var footerMount = document.getElementById("gp-footer-mount");
     var breadcrumbMount = document.getElementById("gp-breadcrumb-mount");
@@ -91,7 +95,7 @@
           '<div class="container brand-inner">' +
             '<a href="index.html" class="brand-identity">' +
               '<div class="brand-seal-ring">' +
-                '<img src="assets/images/gp-seal.svg" alt="' + esc(t(D.meta.gpName)) + ' — ' + (lang === "mr" ? "स्थानिक बोधचिन्ह" : "Civic Seal") + '" class="brand-seal" width="76" height="76">' +
+                '<img src="assets/images/gp-seal.svg" alt="' + esc(t(D.meta.gpName)) + ' — ' + (lang === "mr" ? "स्थानिक बोधचिन्ह" : "Civic Seal") + '" class="brand-seal" width="76" height="76" decoding="async">' +
               '</div>' +
               '<span class="brand-divider-v" aria-hidden="true"></span>' +
               '<div class="brand-titles">' +
@@ -102,7 +106,7 @@
             '</a>' +
             '<div class="brand-meta-right no-print">' +
               '<div class="gov-badge-strip" role="region" aria-label="' + (lang === "mr" ? "ग्रामपंचायत ओळख क्रमांक व ई-शासन" : "Gram Panchayat Civic Identity") + '">' +
-                '<img src="assets/images/gov-pillar.svg" alt="' + (lang === "mr" ? "स्थानिक स्वराज्य शासन चिन्ह" : "Civic Governance Emblem") + '" class="gov-crest-img" width="46" height="46">' +
+                '<img src="assets/images/gov-pillar.svg" alt="' + (lang === "mr" ? "स्थानिक स्वराज्य शासन चिन्ह" : "Civic Governance Emblem") + '" class="gov-crest-img" width="46" height="46" decoding="async">' +
                 '<div class="gov-badge-meta">' +
                   '<span class="gov-badge-title">' + (lang === "mr" ? "शासन पोर्टल ओळख" : "Local Govt. Identity") + '</span>' +
                   '<span class="gov-badge-codes">' + esc(t(D.ui.gpCode)) + ': <strong>' + esc(D.meta.gpLgdCode) + '</strong></span>' +
@@ -484,7 +488,7 @@
 
     titleEl.textContent = (I.getLang() === "mr" ? "छायाचित्र " : "Photo ") + (currentLightboxIndex + 1) + " / " + gallery.length;
     body.innerHTML =
-      '<img src="' + esc(item.src) + '" alt="' + esc(t(item.alt)) + '" style="width:100%;max-height:58vh;object-fit:contain;border-radius:6px;background:#0b1a2a;">' +
+      '<img src="' + esc(item.src) + '" alt="' + esc(t(item.alt)) + '" decoding="async" style="width:100%;max-height:58vh;object-fit:contain;border-radius:6px;background:#0b1a2a;">' +
       '<p class="mt-1 mb-1"><strong>' + esc(t(item.caption)) + '</strong></p>' +
       '<div style="display:flex;gap:0.6rem;justify-content:space-between;flex-wrap:wrap;">' +
         '<button type="button" class="btn btn-outline btn-sm" id="lb-prev">← ' + esc(t(window.GP_DATA.ui.prev)) + '</button>' +
