@@ -2643,7 +2643,9 @@ html[data-theme="contrast-yellow"] .data-table thead th {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(8, 22, 36, 0.72);
+  background: rgba(7, 22, 38, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -2658,10 +2660,225 @@ html[data-theme="contrast-yellow"] .data-table thead th {
   max-width: 720px;
   background: var(--color-surface);
   color: var(--color-text);
-  border: 2px solid var(--color-primary);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 28px 64px -18px rgba(4, 18, 34, 0.42), 0 4px 14px rgba(4, 18, 34, 0.12);
   overflow: hidden;
+  animation: gpModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes gpModalIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Bootstrap-style External Link Confirmation Modal */
+.ext-modal-backdrop {
+  align-items: center;
+  padding: 1.25rem;
+}
+.ext-modal-dialog {
+  max-width: 492px;
+  border-radius: 22px;
+  border: 1px solid var(--color-border);
+}
+.ext-modal-stripe {
+  height: 4.5px;
+  background: linear-gradient(90deg, #ff9933 0% 34%, #0b4b8a 34% 68%, #138808 68% 100%);
+}
+.ext-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1.35rem 1.4rem 0.9rem;
+}
+.ext-modal-head-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.ext-modal-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: linear-gradient(145deg, #1b6fc4 0%, #0e7a48 100%);
+  box-shadow: 0 10px 22px -8px rgba(11, 75, 138, 0.45);
+}
+.ext-modal-dialog.is-external-other .ext-modal-icon {
+  background: linear-gradient(145deg, #fb923c 0%, #d95d04 100%);
+  box-shadow: 0 10px 22px -8px rgba(217, 93, 4, 0.45);
+}
+.ext-modal-header h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.25;
+}
+.ext-modal-subtitle {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 0.14rem;
+}
+.ext-modal-close {
+  border-radius: 50% !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  border: 1px solid var(--color-border) !important;
+  background: var(--color-bg) !important;
+  color: var(--color-text-muted) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+}
+.ext-modal-close:hover {
+  background: var(--color-primary-soft) !important;
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+.ext-modal-body {
+  padding: 0.25rem 1.4rem 1.2rem;
+}
+.ext-modal-desc {
+  margin: 0 0 0.95rem;
+  font-size: 0.93rem;
+  line-height: 1.58;
+  color: var(--color-text);
+}
+.ext-dest-card {
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: #f4f9fd;
+  border: 1px solid #d5e5f4;
+  margin-bottom: 0.75rem;
+}
+.ext-modal-dialog.is-external-other .ext-dest-card {
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+.ext-dest-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+.ext-dest-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #e3f5eb;
+  color: #0e6333;
+  border: 1px solid #b6e2c8;
+}
+.ext-modal-dialog.is-external-other .ext-dest-badge {
+  background: #ffedd5;
+  color: #9a3412;
+  border-color: #fdba74;
+}
+.ext-dest-secure {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0e7a48;
+}
+.ext-dest-domain {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0b355e;
+  word-break: break-word;
+}
+.ext-dest-url {
+  font-size: 0.76rem;
+  color: #52657a;
+  word-break: break-all;
+  margin-top: 0.12rem;
+}
+.ext-modal-note {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+.ext-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding: 0.95rem 1.4rem 1.25rem;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+.ext-modal-cancel {
+  border-radius: 999px !important;
+  padding-inline: 1.15rem !important;
+}
+.ext-modal-go {
+  border-radius: 999px !important;
+  padding-inline: 1.25rem !important;
+  background: linear-gradient(135deg, #0b4b8a 0%, #0e7a48 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 8px 20px -8px rgba(11, 75, 138, 0.5);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.ext-modal-go:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.ext-modal-dialog.is-external-other .ext-modal-go {
+  background: linear-gradient(135deg, #e66c0a 0%, #b45309 100%) !important;
+  box-shadow: 0 8px 20px -8px rgba(230, 108, 10, 0.5);
+}
+[data-theme="dark"] .ext-dest-card,
+[data-theme="dark"] .ext-modal-dialog.is-external-other .ext-dest-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--color-border);
+}
+[data-theme="dark"] .ext-dest-domain { color: #e2e8f0; }
+[data-theme="dark"] .ext-dest-url { color: #94a3b8; }
+[data-theme="contrast-yellow"] .ext-modal-dialog,
+[data-theme="contrast-yellow"] .ext-dest-card,
+[data-theme="contrast-yellow"] .ext-modal-footer,
+[data-theme="contrast-yellow"] .ext-modal-icon,
+[data-theme="contrast-yellow"] .ext-dest-badge,
+[data-theme="contrast-yellow"] .ext-modal-go {
+  background: #000000 !important;
+  color: #ffff00 !important;
+  border: 2px solid #ffff00 !important;
+  box-shadow: none !important;
+}
+[data-theme="contrast-yellow"] .ext-dest-domain,
+[data-theme="contrast-yellow"] .ext-dest-url,
+[data-theme="contrast-yellow"] .ext-dest-secure,
+[data-theme="contrast-yellow"] .ext-modal-subtitle,
+[data-theme="contrast-yellow"] .ext-modal-note {
+  color: #ffff00 !important;
+}
+@media (max-width: 480px) {
+  .ext-modal-footer {
+    flex-direction: column-reverse;
+  }
+  .ext-modal-footer .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-dialog { animation: none; }
 }
 .modal-header {
   display: flex;

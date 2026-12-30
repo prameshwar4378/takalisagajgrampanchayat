@@ -330,7 +330,48 @@
           '</div>' +
           '<div class="modal-body" id="lightbox-modal-body"></div>' +
         '</div>' +
+      '</div>' +
+      '<div class="modal-backdrop ext-modal-backdrop no-print" id="ext-link-modal" role="dialog" aria-modal="true" aria-labelledby="ext-modal-title" aria-describedby="ext-modal-desc" hidden>' +
+        '<div class="modal-dialog ext-modal-dialog">' +
+          '<div class="ext-modal-stripe" aria-hidden="true"></div>' +
+          '<div class="ext-modal-header">' +
+            '<div class="ext-modal-head-left">' +
+              '<span class="ext-modal-icon" id="ext-modal-icon" aria-hidden="true"></span>' +
+              '<div>' +
+                '<h2 id="ext-modal-title">' + (window.GP_I18N.getLang() === "mr" ? "बाह्य संकेतस्थळावर प्रवेश" : "Leaving This Portal") + '</h2>' +
+                '<div class="ext-modal-subtitle" id="ext-modal-subtitle"></div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="modal-close ext-modal-close" data-close-modal="ext-link-modal" aria-label="' + esc(t(D.ui.close)) + '"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
+          '</div>' +
+          '<div class="ext-modal-body">' +
+            '<p class="ext-modal-desc" id="ext-modal-desc"></p>' +
+            '<div class="ext-dest-card" id="ext-dest-card">' +
+              '<div class="ext-dest-top">' +
+                '<span class="ext-dest-badge" id="ext-dest-badge"></span>' +
+                '<span class="ext-dest-secure" id="ext-dest-secure"></span>' +
+              '</div>' +
+              '<div class="ext-dest-domain" id="ext-dest-domain"></div>' +
+              '<div class="ext-dest-url" id="ext-dest-url"></div>' +
+            '</div>' +
+            '<div class="ext-modal-note" id="ext-modal-note"></div>' +
+          '</div>' +
+          '<div class="ext-modal-footer">' +
+            '<button type="button" class="btn btn-outline btn-sm ext-modal-cancel" data-close-modal="ext-link-modal">' + (window.GP_I18N.getLang() === "mr" ? "रद्द करा" : "Cancel") + '</button>' +
+            '<a class="btn btn-sm ext-modal-go" id="ext-modal-confirm" href="#" target="_blank" rel="noopener noreferrer">' +
+              '<span>' + (window.GP_I18N.getLang() === "mr" ? "नवीन टॅबमध्ये उघडा" : "Open in New Tab") + '</span> ' +
+              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+            '</a>' +
+          '</div>' +
+        '</div>' +
       '</div>';
+
+    var extConfirm = document.getElementById("ext-modal-confirm");
+    if (extConfirm) {
+      extConfirm.addEventListener("click", function () {
+        window.setTimeout(function () { closeModal("ext-link-modal"); }, 60);
+      });
+    }
 
     existing.querySelectorAll("[data-close-modal]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -513,7 +554,7 @@
       return;
     }
     if (ev.key === "Escape") {
-      ["search-modal", "notice-modal", "lightbox-modal"].forEach(function (id) {
+      ["search-modal", "notice-modal", "lightbox-modal", "ext-link-modal"].forEach(function (id) {
         var el = document.getElementById(id);
         if (el && !el.hasAttribute("hidden")) closeModal(id);
       });
@@ -530,16 +571,75 @@
     }
   });
 
-  /* GIGW Hyperlinking Policy: Confirm external links leaving this portal */
+  /* Professional Bootstrap-style External Link Confirmation Modal */
+  function openExternalLinkModal(url, isDev) {
+    ensureModalsIfMissing();
+    var modal = document.getElementById("ext-link-modal");
+    if (!modal) return false;
+    var mr = window.GP_I18N.getLang() === "mr";
+    var D = window.GP_DATA;
+
+    var host = url;
+    var isHttps = /^https:\/\//i.test(url);
+    try {
+      var parsed = new URL(url, window.location.href);
+      host = parsed.hostname || url;
+      isHttps = parsed.protocol === "https:";
+    } catch (_) {}
+
+    var dialog = modal.querySelector(".ext-modal-dialog");
+    if (dialog) dialog.classList.toggle("is-external-other", !!isDev);
+
+    var iconEl = document.getElementById("ext-modal-icon");
+    if (iconEl) {
+      iconEl.innerHTML = isDev
+        ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
+        : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>';
+    }
+
+    document.getElementById("ext-modal-title").textContent = isDev
+      ? (mr ? "बाह्य संकेतस्थळ सूचना" : "External Website Notice")
+      : (mr ? "अधिकृत शासकीय पोर्टल" : "Official External Portal");
+    document.getElementById("ext-modal-subtitle").textContent = isDev
+      ? (mr ? "ग्रामपंचायत पोर्टलबाहेरील दुवा" : "Link outside this Gram Panchayat portal")
+      : (mr ? "शासकीय / अधिकृत बाह्य दुवा" : "Verified government / official destination");
+    document.getElementById("ext-modal-desc").textContent = isDev && D.ui.extDeveloperWarning
+      ? window.GP_I18N.t(D.ui.extDeveloperWarning)
+      : window.GP_I18N.t(D.ui.extLinkWarning);
+    document.getElementById("ext-dest-badge").textContent = isDev
+      ? (mr ? "बाह्य संकेतस्थळ" : "External Site")
+      : (mr ? "अधिकृत पोर्टल" : "Official Portal");
+    document.getElementById("ext-dest-secure").innerHTML = isHttps
+      ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> HTTPS'
+      : 'HTTP';
+    document.getElementById("ext-dest-domain").textContent = host;
+    document.getElementById("ext-dest-url").textContent = url.length > 74 ? url.slice(0, 71) + "…" : url;
+    document.getElementById("ext-modal-note").textContent = mr
+      ? "हे संकेतस्थळ नवीन ब्राउझर टॅबमध्ये उघडेल. या पोर्टलवरील आपले पान तसेच उघडे राहील."
+      : "This link will open safely in a new browser tab. Your current page stays open.";
+
+    var confirmEl = document.getElementById("ext-modal-confirm");
+    confirmEl.setAttribute("href", url);
+
+    lastFocusedEl = document.activeElement;
+    modal.removeAttribute("hidden");
+    window.setTimeout(function () { confirmEl.focus(); }, 20);
+    return true;
+  }
+
+  function ensureModalsIfMissing() {
+    if (!document.getElementById("ext-link-modal")) ensureModals();
+  }
+
+  /* GIGW Hyperlinking Policy: Confirm external links via professional modal */
   document.addEventListener("click", function (ev) {
     var link = ev.target && ev.target.closest ? ev.target.closest("a[data-external='true']") : null;
     if (!link) return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+    var url = link.getAttribute("href");
+    if (!url) return;
     var isDev = link.getAttribute("data-external-kind") === "developer";
-    var msg = isDev && window.GP_DATA.ui.extDeveloperWarning
-      ? window.GP_I18N.t(window.GP_DATA.ui.extDeveloperWarning)
-      : window.GP_I18N.t(window.GP_DATA.ui.extLinkWarning);
-    var ok = window.confirm(msg);
-    if (!ok) {
+    if (openExternalLinkModal(url, isDev)) {
       ev.preventDefault();
     }
   });
