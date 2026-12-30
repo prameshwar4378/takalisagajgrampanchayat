@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Gram Panchayat Portal — Design Tokens & Accessible Themes
+   Compliant with WCAG 2.1 AA contrast ratios (>= 4.5:1 text, >= 3:1 UI)
+   ========================================================================== */
+
+:root {
+  /* Core Civic Brand Palette (Marathwada Rural Identity) */
+  --color-primary: #10375c;          /* Deep Civic Navy (11.4:1 on white) */
+  --color-primary-dark: #0a243e;
+  --color-primary-soft: #e8eef4;
+  --color-secondary: #145a32;        /* Marathwada Forest Green (8.2:1 on white) */
+  --color-secondary-dark: #0e4023;
+  --color-secondary-soft: #e6f2eb;
+  --color-accent: #b45309;           /* Warm Ochre / Saffron (5.0:1 on white) */
+  --color-accent-bright: #c25900;
+  --color-accent-soft: #fef3e2;
+
+  /* Dignified Tricolor Top Hairline Accents */
+  --stripe-saffron: #d96b00;
+  --stripe-white: #ffffff;
+  --stripe-green: #138808;
+
+  /* Neutrals & Surfaces */
+  --color-bg: #f6f7f4;               /* Warm airy civic stone canvas */
+  --color-bg-alt: #edf1ec;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-text: #16202e;             /* Crisp slate ink (15.4:1) */
+  --color-text-muted: #4b5869;       /* Refined slate muted (7.0:1) */
+  --color-text-inverse: #ffffff;
+  --color-border: #dce3da;
+  --color-border-strong: #9aa89b;
+
+  /* Semantic Status Colors (always paired with text/icons) */
+  --color-success: #145a32;
+  --color-success-bg: #e7f5ec;
+  --color-warning: #8a4b00;
+  --color-warning-bg: #fff5e3;
+  --color-danger: #991b1b;
+  --color-danger-bg: #fef0f0;
+  --color-info: #0d4a7c;
+  --color-info-bg: #e9f2fb;
+
+  /* Focus Ring (WCAG 2.4.7 / 2.4.11) */
+  --focus-ring: #d97706;
+  --focus-ring-offset: 2px;
+
+  /* Typography — Poppins (full Devanagari + Latin weights 400..800) with crisp offline fallbacks */
+  --font-sans: "Poppins", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari",
+               "Mangal", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-size-scale: 1;
+  --base-font-size: calc(15.5px * var(--font-size-scale));
+  --line-height-body: 1.65;
+
+  /* Layout, Radii & Soft Architectural Depth (Full-Screen Fluid) */
+  --container-max: 100%;
+  --container-pad: clamp(0.875rem, 2.8vw, 3.25rem);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 2px 6px rgba(11, 43, 74, 0.05), 0 1px 2px rgba(11, 43, 74, 0.04);
+  --shadow-md: 0 10px 28px -8px rgba(11, 43, 74, 0.11), 0 2px 6px rgba(11, 43, 74, 0.04);
+  --shadow-lg: 0 22px 48px -14px rgba(11, 43, 74, 0.22), 0 4px 12px rgba(11, 43, 74, 0.06);
+
+  /* Footer & Utility Bar */
+  --topbar-bg: #071b30;
+  --topbar-text: #f3f6f9;
+  --nav-bg: #0f3559;
+  --nav-text: #ffffff;
+  --nav-active-bg: #145a32;
+  --footer-bg: #081c30;
+  --footer-text: #e6edf4;
+  --footer-muted: #b0c1d4;
+  --footer-border: rgba(255, 255, 255, 0.12);
+
+  /* Smooth Motion */
+  --transition-fast: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   High-Contrast Mode A: Classic Black & Yellow (GIGW 3.0 Accessibility Standard)
+   ========================================================================== */
+html[data-theme="contrast-yellow"] {
+  --color-primary: #ffff00;
+  --color-primary-dark: #ffd400;
+  --color-primary-soft: #1a1a00;
+  --color-secondary: #ffff00;
+  --color-secondary-dark: #e6e600;
+  --color-secondary-soft: #1a1a00;
+  --color-accent: #00ffff;
+  --color-accent-bright: #00ffff;
+  --color-accent-soft: #002222;
+
+  --color-bg: #000000;
+  --color-bg-alt: #0d0d0d;
+  --color-surface: #000000;
+  --color-surface-elevated: #111111;
+  --color-text: #ffff00;
+  --color-text-muted: #f5f5a6;
+  --color-text-inverse: #000000;
+  --color-border: #ffff00;
+  --color-border-strong: #ffff00;
+
+  --color-success: #7fff00;
+  --color-success-bg: #0b1900;
+  --color-warning: #ffff00;
+  --color-warning-bg: #1a1a00;
+  --color-danger: #ff7777;
+  --color-danger-bg: #260000;
+  --color-info: #00ffff;
+  --color-info-bg: #001f1f;
+
+  --focus-ring: #00ffff;
+  --topbar-bg: #000000;
+  --topbar-text: #ffff00;
+  --nav-bg: #000000;
+  --nav-text: #ffff00;
+  --nav-active-bg: #ffff00;
+  --footer-bg: #000000;
+  --footer-text: #ffff00;
+  --footer-muted: #f5f5a6;
+  --footer-border: #ffff00;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+}
+
+/* ==========================================================================
+   High-Contrast Mode B: Dark Slate Mode (Reduced Glare, WCAG AA+)
+   ========================================================================== */
+html[data-theme="dark"] {
+  --color-primary: #93c5fd;
+  --color-primary-dark: #bfdbfe;
+  --color-primary-soft: #172538;
+  --color-secondary: #6ee7b7;
+  --color-secondary-dark: #a7f3d0;
+  --color-secondary-soft: #0f2a21;
+  --color-accent: #fbbf24;
+  --color-accent-bright: #fcd34d;
+  --color-accent-soft: #2e2108;
+
+  --color-bg: #0d1520;
+  --color-bg-alt: #131f2e;
+  --color-surface: #152233;
+  --color-surface-elevated: #1c2c42;
+  --color-text: #f1f5f9;
+  --color-text-muted: #cbd5e1;
+  --color-text-inverse: #0d1520;
+  --color-border: #334861;
+  --color-border-strong: #647c99;
+
+  --color-success: #6ee7b7;
+  --color-success-bg: #0c291f;
+  --color-warning: #fcd34d;
+  --color-warning-bg: #2c1e06;
+  --color-danger: #fca5a5;
+  --color-danger-bg: #2d1111;
+  --color-info: #93c5fd;
+  --color-info-bg: #11243b;
+
+  --focus-ring: #fbbf24;
+  --topbar-bg: #070d14;
+  --topbar-text: #e2e8f0;
+  --nav-bg: #112136;
+  --nav-text: #f8fafc;
+  --nav-active-bg: #1d5b3a;
+  --footer-bg: #070d14;
+  --footer-text: #e2e8f0;
+  --footer-muted: #a6b7cb;
+  --footer-border: #25364d;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+/* Optional increased text spacing toggle for dyslexia/low-vision comfort */
+html[data-spacing="wide"] {
+  --line-height-body: 1.92;
+  letter-spacing: 0.03em;
+  word-spacing: 0.1em;
+}

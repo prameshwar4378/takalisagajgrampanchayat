@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="gp-seal-title">
+  <title id="gp-seal-title">Gram Panchayat Takali Sagaj Civic Emblem</title>
+  <defs>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10375C"/>
+      <stop offset="100%" stop-color="#145A32"/>
+    </linearGradient>
+    <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E07A16"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer double civic ring -->
+  <circle cx="60" cy="60" r="57" fill="#FFFFFF" stroke="url(#ringGrad)" stroke-width="3.5"/>
+  <circle cx="60" cy="60" r="50.5" fill="none" stroke="#C25900" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+  <!-- Inner subtle sky/field disc -->
+  <circle cx="60" cy="60" r="46" fill="#F5F7F4"/>
+  <!-- Stylized rural rising sun -->
+  <g stroke="url(#sunGrad)" stroke-width="2" stroke-linecap="round">
+    <line x1="60" y1="22" x2="60" y2="29"/>
+    <line x1="41" y1="27.5" x2="45" y2="33.5"/>
+    <line x1="79" y1="27.5" x2="75" y2="33.5"/>
+    <line x1="30" y1="40" x2="36.5" y2="43.5"/>
+    <line x1="90" y1="40" x2="83.5" y2="43.5"/>
+  </g>
+  <path d="M41 53 A19 19 0 0 1 79 53 Z" fill="url(#sunGrad)"/>
+  <!-- Deccan hills / agricultural horizon -->
+  <path d="M18 61 Q38 47 60 56 Q82 47 102 61 L102 68 L18 68 Z" fill="#1D6F42"/>
+  <path d="M16 66 Q42 58 60 66 Q78 58 104 66 L104 74 L16 74 Z" fill="#145A32"/>
+  <!-- Stylized community pavilion / Gram Panchayat roof -->
+  <polygon points="60,44 43,55 77,55" fill="#10375C"/>
+  <rect x="46" y="55" width="28" height="16" fill="#FFFFFF" stroke="#10375C" stroke-width="1.8"/>
+  <rect x="56.5" y="61" width="7" height="10" rx="1" fill="#C25900"/>
+  <rect x="49" y="58.5" width="4.5" height="4.5" fill="#10375C"/>
+  <rect x="66.5" y="58.5" width="4.5" height="4.5" fill="#10375C"/>
+  <!-- Symmetrical wheat / grain stalks symbolizing Marathwada agriculture -->
+  <g fill="#B45309" stroke="#145A32" stroke-width="0.9">
+    <path d="M35 84 C27 72 24 58 26 42" fill="none" stroke="#145A32" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="24" cy="49" rx="3.2" ry="1.8" transform="rotate(-35 24 49)"/>
+    <ellipse cx="29" cy="54" rx="3.2" ry="1.8" transform="rotate(35 29 54)"/>
+    <ellipse cx="23.5" cy="59" rx="3.2" ry="1.8" transform="rotate(-30 23.5 59)"/>
+    <ellipse cx="29.5" cy="64" rx="3.2" ry="1.8" transform="rotate(30 29.5 64)"/>
+    <ellipse cx="26" cy="70" rx="3.2" ry="1.8" transform="rotate(-25 26 70)"/>
+
+    <path d="M85 84 C93 72 96 58 94 42" fill="none" stroke="#145A32" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="96" cy="49" rx="3.2" ry="1.8" transform="rotate(35 96 49)"/>
+    <ellipse cx="91" cy="54" rx="3.2" ry="1.8" transform="rotate(-35 91 54)"/>
+    <ellipse cx="96.5" cy="59" rx="3.2" ry="1.8" transform="rotate(30 96.5 59)"/>
+    <ellipse cx="90.5" cy="64" rx="3.2" ry="1.8" transform="rotate(-30 90.5 64)"/>
+    <ellipse cx="94" cy="70" rx="3.2" ry="1.8" transform="rotate(25 94 70)"/>
+  </g>
+  <!-- Bottom tricolor-inspired civic ribbon bars (subtle, dignified) -->
+  <rect x="33" y="79" width="54" height="3.2" rx="1.6" fill="#E07A16"/>
+  <rect x="37" y="83" width="46" height="3" rx="1.5" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="0.6"/>
+  <rect x="33" y="87" width="54" height="3.2" rx="1.6" fill="#138808"/>
+  <!-- Devanagari initials GP mark -->
+  <text x="60" y="100" text-anchor="middle" font-family="Nirmala UI, Mangal, Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#10375C" letter-spacing="0.3">ग्रामपंचायत</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" width="180" height="240" role="img" aria-label="Official portrait placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8eff7"/>
+      <stop offset="100%" stop-color="#cfdce9"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9cb2c9"/>
+      <stop offset="100%" stop-color="#7691ae"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5d7c9c"/>
+      <stop offset="100%" stop-color="#355576"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect width="180" height="240"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="180" height="240" fill="url(#bg)"/>
+    <circle cx="90" cy="96" r="90" fill="url(#halo)"/>
+    <!-- Subtle studio silhouette -->
+    <circle cx="90" cy="90" r="34" fill="url(#head)"/>
+    <path d="M77 120 h26 v22 h-26 z" fill="#7c96b2"/>
+    <path d="M22 246 C26 184 52 146 90 146 C128 146 154 184 158 246 Z" fill="url(#coat)"/>
+    <!-- Crisp collar detail -->
+    <path d="M74 146 L90 178 L106 146 L98 142 L90 156 L82 142 Z" fill="#eef4fa"/>
+    <!-- Subtle passport frame corner guides -->
+    <g stroke="#0b355e" stroke-opacity="0.18" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M16 30 V16 H30"/>
+      <path d="M150 16 H164 V30"/>
+      <path d="M16 210 V224 H30"/>
+      <path d="M150 224 H164 V210"/>
+    </g>
+  </g>
+</svg>

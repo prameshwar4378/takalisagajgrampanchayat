@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="gov-icon-title">
+  <title id="gov-icon-title">Civic Governance Crest Icon</title>
+  <defs>
+    <linearGradient id="govNavy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b2b4a"/>
+      <stop offset="100%" stop-color="#145a32"/>
+    </linearGradient>
+    <linearGradient id="govGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <!-- Subtle circular civic shield -->
+  <circle cx="32" cy="32" r="30" fill="#f8faf8" stroke="url(#govNavy)" stroke-width="2.2"/>
+  <circle cx="32" cy="32" r="25.5" fill="none" stroke="url(#govGold)" stroke-width="1.1" stroke-dasharray="2 2"/>
+  <!-- Tricolor mini crown bar -->
+  <rect x="20" y="13" width="24" height="2.2" rx="1.1" fill="#e07a16"/>
+  <rect x="22" y="15.5" width="20" height="2" rx="1" fill="#ffffff" stroke="#d1d5db" stroke-width="0.4"/>
+  <rect x="20" y="17.8" width="24" height="2.2" rx="1.1" fill="#138808"/>
+  <!-- Classical civic portico / Gram Sachivalaya facade -->
+  <polygon points="32,21 17,29 47,29" fill="url(#govNavy)"/>
+  <circle cx="32" cy="25.8" r="1.4" fill="#f59e0b"/>
+  <rect x="18.5" y="29" width="27" height="2.4" fill="#b45309"/>
+  <!-- Four pillars -->
+  <rect x="20.5" y="31.4" width="3.2" height="12.2" rx="0.5" fill="#10375c"/>
+  <rect x="27.2" y="31.4" width="3.2" height="12.2" rx="0.5" fill="#10375c"/>
+  <rect x="33.6" y="31.4" width="3.2" height="12.2" rx="0.5" fill="#10375c"/>
+  <rect x="40.3" y="31.4" width="3.2" height="12.2" rx="0.5" fill="#10375c"/>
+  <!-- Stepped plinth / foundation -->
+  <rect x="17" y="43.6" width="30" height="2.4" rx="0.6" fill="#145a32"/>
+  <rect x="14.5" y="46.2" width="35" height="2.6" rx="0.8" fill="#0b2b4a"/>
+  <!-- Tiny laurel accents on left/right base -->
+  <path d="M16 42 Q12 34 15 24" fill="none" stroke="#145a32" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M48 42 Q52 34 49 24" fill="none" stroke="#145a32" stroke-width="1.3" stroke-linecap="round"/>
+</svg>

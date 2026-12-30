@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Update with official HTTPS domain once deployed:
+# Sitemap: https://example.gov.in/sitemap.xml
